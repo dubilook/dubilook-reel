@@ -1,0 +1,8 @@
+{
+  "paperTexture": "assets/own/grain.png",
+  "ideas": [
+    { "small": "The keys arrive in", "big": [{ "t": "Q4 2026.", "mark": "marker" }], "object": "assets/icons3d/key.png", "move": "fromCamera", "size": 800 },
+    { "small": "A home is priced to", "big": [{ "t": "sell,", "mark": "circle" }, "not to sit."], "object": "assets/icons3d/house.png", "move": "fromHorizon", "size": 820 },
+    { "small": "Before the rent changes:", "big": [{ "t": "90 days", "mark": "marker" }, "notice."], "object": "assets/icons3d/hourglass.png", "move": "swing", "size": 760 }
+  ]
+}

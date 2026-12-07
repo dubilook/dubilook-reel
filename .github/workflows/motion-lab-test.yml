@@ -1,0 +1,40 @@
+name: motion-lab-test
+# Timing test only. Runs ONLY on a push to the branch motion-lab-test.
+# No secrets, no schedule, no upload, no publishing, no call to any site.
+on:
+  push:
+    branches: [motion-lab-test]
+permissions:
+  contents: read
+concurrency:
+  group: motion-lab-test
+  cancel-in-progress: true
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Machine
+        run: |
+          echo "::notice title=MACHINE::cores=$(nproc) mem=$(free -g | awk '/Mem:/{print $2}')GB"
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+      - name: Linux libraries for the headless browser
+        run: sudo apt-get install -y -qq libnss3 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 >/dev/null || true
+      - name: Download headless browser
+        run: npx remotion browser ensure
+      - name: Render L01
+        run: |
+          s=$(date +%s.%N); npx remotion render src/index.ts L01 out/L01.mp4 --log=error
+          e=$(date +%s.%N); echo "::notice title=TIMING L01::$(echo "$e - $s" | bc) seconds, $(du -k out/L01.mp4 | cut -f1) KB"
+      - name: Render L04
+        run: |
+          s=$(date +%s.%N); npx remotion render src/index.ts L04 out/L04.mp4 --log=error
+          e=$(date +%s.%N); echo "::notice title=TIMING L04::$(echo "$e - $s" | bc) seconds, $(du -k out/L04.mp4 | cut -f1) KB"
+      - name: Render L05
+        run: |
+          s=$(date +%s.%N); npx remotion render src/index.ts L05 out/L05.mp4 --props=test-props/L05.json --log=error
+          e=$(date +%s.%N); echo "::notice title=TIMING L05::$(echo "$e - $s" | bc) seconds, $(du -k out/L05.mp4 | cut -f1) KB"
