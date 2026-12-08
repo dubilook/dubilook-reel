@@ -122,7 +122,8 @@
     "#FFD60A",
     "#0A0A0B"
    ],
-   "rtlDisplayFamily": "Vazirmatn Display"
+   "rtlDisplayFamily": "Vazirmatn Display 400",
+   "rtlDisplayWeight": 400
   },
   "duel": {
    "name": "duel",
@@ -230,7 +231,8 @@
     "#FFD23F",
     "#8F5CFF"
    ],
-   "rtlDisplayFamily": "Kufam Display"
+   "rtlDisplayFamily": "Kufam Display",
+   "rtlDisplayWeight": 800
   },
   "stats": {
    "name": "stats",
@@ -346,7 +348,8 @@
     "#FF2D7A",
     "#8B3CF7"
    ],
-   "rtlDisplayFamily": "Vazirmatn Display 800"
+   "rtlDisplayFamily": "Vazirmatn Display 400",
+   "rtlDisplayWeight": 400
   },
   "platinumNoir": {
    "name": "platinumNoir",
@@ -461,7 +464,8 @@
     "#F2F4F7",
     "#0B3A30"
    ],
-   "rtlDisplayFamily": "Amiri Display"
+   "rtlDisplayFamily": "Amiri Display",
+   "rtlDisplayWeight": 700
   },
   "plumOrchid": {
    "name": "plumOrchid",
@@ -576,7 +580,8 @@
     "#5EE6C4",
     "#48207A"
    ],
-   "rtlDisplayFamily": "El Messiri Display"
+   "rtlDisplayFamily": "El Messiri Display",
+   "rtlDisplayWeight": 700
   },
   "midnightLagoon": {
    "name": "midnightLagoon",
@@ -691,7 +696,8 @@
     "#F2FBFF",
     "#13306B"
    ],
-   "rtlDisplayFamily": "Markazi Text Display"
+   "rtlDisplayFamily": "Markazi Text Display",
+   "rtlDisplayWeight": 700
   },
   "poppy": {
    "name": "poppy",
@@ -805,7 +811,8 @@
     "#0FA36B",
     "#FFCC00"
    ],
-   "rtlDisplayFamily": "Changa Display"
+   "rtlDisplayFamily": "Changa Display",
+   "rtlDisplayWeight": 800
   },
   "statsAurora": {
    "name": "statsAurora",
@@ -921,7 +928,8 @@
     "#4D7CFF",
     "#0C2A45"
    ],
-   "rtlDisplayFamily": "Alexandria Display"
+   "rtlDisplayFamily": "Alexandria Display 400",
+   "rtlDisplayWeight": 400
   },
   "statsUltra": {
    "name": "statsUltra",
@@ -1037,7 +1045,8 @@
     "#141748",
     "#00CFFF"
    ],
-   "rtlDisplayFamily": "IBM Plex Sans Arabic Display"
+   "rtlDisplayFamily": "IBM Plex Sans Arabic Display 400",
+   "rtlDisplayWeight": 400
   },
   "dubaiSunset": {
    "name": "dubaiSunset",
@@ -1152,7 +1161,8 @@
     "#FF5C8A",
     "#FFF2E8"
    ],
-   "rtlDisplayFamily": "Lemonada Display"
+   "rtlDisplayFamily": "Lemonada Display",
+   "rtlDisplayWeight": 700
   },
   "neonNight": {
    "name": "neonNight",
@@ -1266,7 +1276,8 @@
     "#B6FF00",
     "#0A0618"
    ],
-   "rtlDisplayFamily": "Kufam Display"
+   "rtlDisplayFamily": "Kufam Display",
+   "rtlDisplayWeight": 800
   },
   "freshMorning": {
    "name": "freshMorning",
@@ -1381,7 +1392,8 @@
     "#FFFDF6",
     "#FF9B71"
    ],
-   "rtlDisplayFamily": "Noto Naskh Arabic Display"
+   "rtlDisplayFamily": "Noto Naskh Arabic Display",
+   "rtlDisplayWeight": 700
   }
  },
  "faces": [
@@ -1406,8 +1418,8 @@
    "weight": "200 800"
   },
   {
-   "family": "Vazirmatn Display",
-   "file": "vazirmatn-arabic-900-normal.woff2",
+   "family": "Vazirmatn Display 400",
+   "file": "vazirmatn-arabic-400-normal.woff2",
    "weight": "100 900",
    "range": "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF"
   },
@@ -1444,12 +1456,6 @@
   {
    "family": "Kufam Display",
    "file": "kufam-arabic-800-normal.woff2",
-   "weight": "100 900",
-   "range": "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF"
-  },
-  {
-   "family": "Vazirmatn Display 800",
-   "file": "vazirmatn-arabic-800-normal.woff2",
    "weight": "100 900",
    "range": "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF"
   },
@@ -1674,8 +1680,8 @@
    "weight": "800"
   },
   {
-   "family": "Alexandria Display",
-   "file": "alexandria-arabic-700-normal.woff2",
+   "family": "Alexandria Display 400",
+   "file": "alexandria-arabic-400-normal.woff2",
    "weight": "100 900",
    "range": "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF"
   },
@@ -1733,8 +1739,8 @@
    "weight": "800"
   },
   {
-   "family": "IBM Plex Sans Arabic Display",
-   "file": "ibm-plex-sans-arabic-arabic-700-normal.woff2",
+   "family": "IBM Plex Sans Arabic Display 400",
+   "file": "ibm-plex-sans-arabic-arabic-400-normal.woff2",
    "weight": "100 900",
    "range": "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF"
   },

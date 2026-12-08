@@ -2,9 +2,10 @@
 //   node studio/test-stills06c.mjs [matrixOutDir]
 import fs from "node:fs";
 import path from "node:path";
-import { TH, THEME_ORDER, AR_DIGITS, digits, groundOf } from "./rang06c/base.mjs";
+import { TH, THEME_ORDER, AR_DIGITS, digits, groundOf, tail, TAIL, TAIL_TOP } from "./rang06c/base.mjs";
+import { frameHtml } from "./rang06c/render.mjs";
 import { ROT, FACT_LAYOUTS, EDU_LAYOUTS, isAllowed, assertAllowed, blockedByRule, makeRotation } from "./rang06c/rotation.mjs";
-import { statOf, factFields, eduFields, dateLine } from "./rang06c/map.mjs";
+import { statOf, factFields, eduFields, dateLine, figuresOf, rivalFigure, figureClash, factEligible } from "./rang06c/map.mjs";
 import { newsKey } from "./rang06c/stills.mjs";
 
 let fails = 0, checks = 0;
@@ -86,6 +87,53 @@ for (const t of THEME_ORDER) {
   ok(TH[t].groundCycle.every((_, i) => groundOf(TH[t], i).stops.length), t + ": a ground does not resolve");
   ok(DATA.faces.some((f) => f.family === TH[t].rtlDisplayFamily) && DATA.faces.some((f) => f.family === TH[t].fontsRtl.text && f.range), t + ": no Arabic face");
 }
+
+// 5b. [harakat 09] Arabic headline weight: in the four themes whose Arabic display and text face are one family the
+// headline is the regular weight (400), as in the approved rang-06c frames; the other eight keep their display file
+for (const t of ["lab", "stats", "statsAurora", "statsUltra"]) {
+  ok(TH[t].fontsRtl.display === TH[t].fontsRtl.text, t + ": Arabic display and text are no longer one family, check the weight rule");
+  ok(TH[t].rtlDisplayWeight === 400, `${t}: Arabic headline weight is ${TH[t].rtlDisplayWeight}, the approved frames use 400`);
+  const face = DATA.faces.find((f) => f.family === TH[t].rtlDisplayFamily);
+  ok(face && /-arabic-400-normal\.woff2$/.test(face.file), `${t}: the Arabic headline face is not the 400 file (${face && face.file})`);
+}
+for (const t of THEME_ORDER.filter((x) => !["lab", "stats", "statsAurora", "statsUltra"].includes(x))) ok(TH[t].rtlDisplayWeight >= 700, `${t}: Arabic display weight ${TH[t].rtlDisplayWeight} (expected the heavy display file)`);
+
+// 5c. [harakat 09] story tail: every layout closes the area under the logo row in a story, never in a post, without text,
+// and nothing of it is drawn above TAIL_TOP (the logo row ends at 1510; the logo needs 24 px of clear space)
+const sampleD = { label: "L", headline: "Rents climb 12% in Marina", hl: ["12%"], summary: "s", stat: "12%", statLabel: "in a year", source: "S", kind: "LAW", about: "a", body: "b", ref: "r", big: "90", ruleLabel: "R", refLabel: "W", steps: [{ title: "t", body: "b" }], term: "T", full: "F", definition: "D", example: "E", myth: "M", fact: "F", number: "5", unit: "u", defLabel: "d", exLabel: "e", mythLabel: "m", factLabel: "f", cta: "" };
+for (const L of LAYOUTS) for (const t of THEME_ORDER) for (const lang of ["en", "ar"]) {
+  const gis = ROT.allowedGroundEntries[L][t] || []; if (!gis.length) continue;
+  for (const gi of gis) {
+    const spec = { layout: L, theme: t, gi, lang, d: sampleD, item: { photo: { src: "x.jpg" }, kw: "KEY" }, k: 1, kind: L[0] === "E" ? "law" : undefined, slide: "step" };
+    const story = frameHtml({ ...spec, fmt: "story" }), post = frameHtml({ ...spec, fmt: "post" });
+    ok(story.includes(`data-tail="${TAIL[L]}"`), `${L} ${t} ${gi} ${lang}: the story has no tail`);
+    ok(!post.includes("data-tail"), `${L} ${t} ${gi} ${lang}: a post got a story tail`);
+  }
+}
+for (const motif of ["arcs", "bars", "diag"]) for (const t of THEME_ORDER) for (let gi = 0; gi < TH[t].groundCycle.length; gi++) for (const rtl of [false, true]) {
+  const html = tail({ t: TH[t], g: groundOf(TH[t], gi), W: 1080, H: 1920, rtl }, motif);
+  ok(html.replace(/<[^>]*>/g, "").trim() === "", `tail ${motif} ${t}: carries text`);
+  // highest painted point: rings (cy - r - half stroke), slanted bands (their y values), bars (their total height)
+  let top = 1920;
+  for (const m of html.matchAll(/cy="(\d+)" r="(\d+)"[^>]*stroke-width="(\d+)"/g)) top = Math.min(top, +m[1] - +m[2] - +m[3] / 2);
+  for (const m of html.matchAll(/px (\d+)px/g)) top = Math.min(top, +m[1]);
+  for (const m of html.matchAll(/data-tail="bars" style="[^"]*height:(\d+)px/g)) top = Math.min(top, 1920 - +m[1]);
+  for (const m of html.matchAll(/bottom:(\d+)px;display:flex/g)) top = Math.min(top, 1920 - +m[1] - 12);
+  ok(top >= TAIL_TOP, `tail ${motif} ${t} ${gi}: starts at ${top}, above ${TAIL_TOP}`);
+  ok(!/#[0-9A-Fa-f]{6}/.test(html) || [...html.matchAll(/#[0-9A-Fa-f]{6}/g)].every((m) => [...TH[t].colors, TH[t].palette.ink, TH[t].palette.paper, "#FFFFFF", "#0B0B12"].map((x) => x.toUpperCase()).includes(m[0].toUpperCase())), `tail ${motif} ${t}: a colour outside the theme`);
+}
+
+// 5d. [harakat 09] two figures of one unit (post N1 of review R08: «97%» as the giant, «71%» in the body)
+const n1 = factFields({ type: "news", headline: "97% of global leaders back UAE infrastructure", red: ["97%"], summary: "HSBC found 71% of business leaders are directing infrastructure capital spending toward the UAE through 2028.", source: "x", date: "2026-11-25" });
+ok(n1.stat === "97%" && rivalFigure(n1)?.raw === "71%" && figureClash(n1), "97% and 71% are not seen as a clash");
+ok(!factEligible(n1)("F1") && !factEligible(n1)("F6") && factEligible(n1)("F2"), "a bare giant figure beside a rival still gets a hero figure layout");
+const n2 = factFields({ type: "news", headline: "Dubai Marina rents climb 12% in a year", red: ["12% in a year"], summary: "Flats ask about AED 110,000 a year, and the best go in 7 days.", source: "x", date: "2026-11-25" });
+ok(!figureClash(n2) && factEligible(n2)("F1"), "a figure with no rival of its unit lost the hero figure layout");
+const n3 = factFields({ type: "news", headline: "Rents climb", red: [], stat: "97%", statLabel: "of global leaders", summary: "HSBC found 71% are moving capital.", source: "x", date: "2026-11-25" });
+ok(rivalFigure(n3) && !figureClash(n3) && factEligible(n3)("F1"), "a labelled giant figure must keep the hero figure layout");
+const n4 = factFields({ type: "news", lang: "ar", headline: "97% من القادة يدعمون البنية", red: ["97%"], summary: "وجد البنك أن ٧١٪ من القادة يوجهون الإنفاق.", source: "x", date: "2026-11-25" });
+ok(figureClash(n4), "the Arabic twin (Arabic Indic digits in the body) is not seen as a clash");
+ok(figuresOf("AED 580K, 4% fee, 176 villas").map((x) => x.unit).join() === "money,%,count", "figuresOf units: " + JSON.stringify(figuresOf("AED 580K, 4% fee, 176 villas")));
 
 // 6. a rendered matrix (studio/stills06c-matrix.mjs): every frame allowed, every check zero, full coverage
 const M = process.argv[2];

@@ -2,7 +2,7 @@
 // the item's own photo, the render and its checks. Used by studio/render-job.mjs and by the lab CLI studio/stills06c.mjs.
 import { makeRenderer, failText } from "./render.mjs";
 import { makeRotation, EDU_LAYOUTS } from "./rotation.mjs";
-import { factFields, eduFields, factEligible, dateLine } from "./map.mjs";
+import { factFields, eduFields, factEligible, dateLine, figureClash, rivalFigure } from "./map.mjs";
 
 /** one news told in several items (post, story, Arabic twin): the same source, date and figures */
 export function newsKey(d) {
@@ -39,6 +39,8 @@ export async function makeStills({ browser, day, history = [], items = [], photo
     let pick;
     try { pick = rot.pick("fact", { key, eligible: factEligible(f), force: override }); } catch (e) { if (override) throw e; return classic(e.message, d); }
     const { checks, jpeg } = await R.render({ layout: pick.layout, theme: pick.theme, gi: pick.ground, fmt, lang: d.lang === "ar" ? "ar" : "en", d: f, item: { photo: ph, kw: badge ? d.dm_keyword : null }, k: pick.k, date: dateLine(d.date, d.lang === "ar") }, file);
+    // a forced hero figure layout (lab override) keeps the clash: it is said, never hidden
+    if ((pick.layout === "F1" || pick.layout === "F6") && figureClash(f)) checks.warnings.push(`two figures of one unit: ${f.stat} stands alone as the hero figure and the body line says ${rivalFigure(f).raw}`);
     note({ look: "06c", key, fmt, ...checks });
     return { jpeg, checks, pick };
   }

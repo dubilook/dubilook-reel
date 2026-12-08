@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TH, groundOf, baseCss, fontsCss, badge, UPPER, digits } from "./base.mjs";
+import { TH, groundOf, baseCss, fontsCss, badge, UPPER, digits, tail, TAIL, solid } from "./base.mjs";
 import { FACT_LAYOUTS } from "./facts.mjs";
 import { EDU_LAYOUTS } from "./edu.mjs";
 import { assertAllowed } from "./rotation.mjs";
@@ -35,10 +35,12 @@ export function frameHtml(spec) {
   const close = { save: spec.closeSave || CLOSE[L].save, follow: CLOSE[L].follow, cta: () => digits(CLOSE[L].cta(kw, spec.d), rtl) };
   const c = { t, g, d: spec.d, W, H, rtl, story, item: { ...spec.item, kw: kw || "" }, k: spec.k ?? 0, date: spec.date || "", slide: spec.slide, kind: spec.kind, close, step: spec.step, of: spec.of, slideNo: spec.slideNo };
   const body = LAYOUT_FN[spec.layout](c);
+  // [harakat 09] stories: the area under the logo row is closed with the theme's colours (F5 stands on its dark scrim)
+  const tailHtml = story && TAIL[spec.layout] ? tail({ ...c, tailG: spec.layout === "F5" ? solid("#0B0B12") : g }, TAIL[spec.layout]) : "";
   const badgeHtml = !story && kw && spec.badge !== false ? badge(t, g, kw, rtl) : "";
   return `<!doctype html><html dir="${rtl ? "rtl" : "ltr"}" lang="${L}"><head><meta charset="utf-8"><style>${fontsCss()}${baseCss(W, H)}
 :root{--fd:${fd};--fc:"${t.fonts.condensed}";--ft:${ft};--ftl:"${t.fonts.text}";--dk:1}</style></head>
-<body><div class="card" id="card">${body}${badgeHtml}${t.grain > 0 ? `<div class="grain" style="opacity:${0.12 * t.grain}"></div>` : ""}</div></body></html>`;
+<body><div class="card" id="card">${body}${tailHtml}${badgeHtml}${t.grain > 0 ? `<div class="grain" style="opacity:${0.12 * t.grain}"></div>` : ""}</div></body></html>`;
 }
 
 export async function makeRenderer({ browser: given, chromium, executablePath } = {}) {
@@ -135,10 +137,13 @@ export async function makeRenderer({ browser: given, chromium, executablePath } 
         const kids = [el, ...el.querySelectorAll("*")].filter((k) => [...k.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
         const base = kids.map((k) => parseFloat(getComputedStyle(k).fontSize));
         let f = 1;
+        // [harakat 09] each text stops at its own floor and the others go on (before, the first text at its floor stopped
+        // the whole box: a long Arabic headline over a 37 px summary could give back only 6 % and stayed an overflow)
+        const floor = kids.map((k, i) => Math.min(base[i], k.classList.contains("txt") && base[i] >= floorBody ? floorBody : 22));
         while (__over(el) && f > 0.7) {
           const nf = +(f - 0.03).toFixed(2);
-          if (kids.some((k, i) => base[i] * nf < (k.classList.contains("txt") && base[i] >= floorBody ? floorBody : 22))) break;
-          f = nf; kids.forEach((k, i) => { k.style.fontSize = base[i] * f + "px"; });
+          if (kids.every((k, i) => base[i] * nf < floor[i])) break;
+          f = nf; kids.forEach((k, i) => { k.style.fontSize = Math.max(floor[i], base[i] * f) + "px"; });
         }
         worst = Math.min(worst, f);
       }

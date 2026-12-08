@@ -44,13 +44,31 @@ of E3, the stripe of E6) are not counted as «under the badge», as the designer
 
 ## Deliberate differences from the approved frames
 1. Digits inside Arabic text are Latin (owner, 8 Dec 2026). The approved frames show Arabic Indic digits. One constant: `AR_DIGITS`.
-2. Arabic headlines of lab, stats, statsAurora and statsUltra are heavier than in the approved frames. In those themes the
-   Arabic display and text face are one family; the prototype drew the headline with the 400 weight of the text face.
-   Here the headline uses the theme's display weight (900, 800, 700, 700), the same face the reels use. Owner to confirm.
+2. (closed in حرکت 09, owner 8 Dec 2026) Arabic headlines of lab, stats, statsAurora and statsUltra are back at the weight
+   of the approved frames: regular (400). In those themes the Arabic display and text face are one family and the
+   prototype's `.disp{font-weight:400}` matched the 400 file. `gen-still-themes.mjs` (`STILL_RTL_DISPLAY_WEIGHT`) writes
+   it; the reels keep their own display weight. Latin digits inside such a headline still come from the theme's Latin
+   display or numbers face (owner: Latin digits in the number face), so they are heavier than the Arabic letters.
 3. The badge is in the theme's colour (06c design), not gold as on the classic cards.
 4. The photo credit is not drawn on the image: 06c has no place for it. It must stay in the caption.
 5. Short real texts are enlarged a little (at most 1.28) and long ones reduced a little (floor 34 px post, 36 px story)
    so real items neither look empty nor overflow. The approved frames were made with the longest texts only.
+
+6. (حرکت 09) Stories carry a tail: the area under the logo row (outside Instagram's safe area, plain ground in the
+   approved frames) is closed with the colours of the theme in the motif of the layout (`TAIL` in `base.mjs`: rings for
+   F1, E2, E5, E6; slanted bands for F3; growing bars for the others). No text, nothing above y 1610, colours judged
+   against the foot of the ground. Text and logo did not move.
+
+## Two figures of one unit (حرکت 09, post N1 of review R08)
+F1 and F6 lift the figure of the headline out as a giant. When the body line carries another figure of the same unit
+(«97%» and «71%») and the giant has no label (`statLabel` empty), the item gets no hero figure layout: both figures stay
+inside their own sentences in another layout. With a label («97% of global leaders») the hero layouts stay allowed.
+A forced F1 or F6 (lab override) keeps the clash and says so in `warnings`. `map.mjs`: `figuresOf`, `rivalFigure`,
+`figureClash`, `factEligible`. Plain counts («176 villas») are never rivals: they name their thing in the sentence.
+
+## Shrink (حرکت 09)
+A box that is too full shrinks each text to its own floor and the others go on (headline down to 70 %); before, the first
+text at its floor stopped the whole box and a long Arabic headline stayed an overflow (stats, F2, Arabic post).
 
 ## What the site would need to send for a better result (nothing is required today)
 1. `photo`, `photo_pos`, `photo_credit` on story, fact, Arabic and education items too. Today only the English feed post

@@ -126,6 +126,41 @@ export function foot(c, o = {}) {
   return `${pre}<div class="abs foot" style="${row};bottom:${LB(story)}px;height:${LH(story)}px;display:flex;align-items:center">${logo(g, LH(story))}${right}</div>`;
 }
 
+// ---- story tail [harakat 09]: the part of a 9:16 story under the logo row is outside Instagram's safe area, so no
+// text may stand there, and the approved frames left it as plain ground. It read as a half finished frame. The tail
+// closes the story with the colours of the theme in the motif of its layout. Decoration only: it starts 100 px or
+// more under the logo row (the logo clearance check needs 24), carries no text and is drawn above the ground.
+export const TAIL = { F1: "arcs", F2: "bars", F3: "diag", F4: "bars", F5: "bars", F6: "bars", E1: "bars", E2: "arcs", E3: "bars", E5: "arcs", E6: "arcs" };
+export const TAIL_TOP = 1610; // nothing of the tail is drawn above this line (the logo row ends at 1510)
+export function tail(c, motif) {
+  const { t, W, H, rtl } = c; const g0 = c.tailG ?? c.g;
+  // a gradient ground ends on its last stop at the foot of the frame: the tail is judged against that colour
+  const g = g0.grad ? solid(g0.stops[g0.stops.length - 1]) : g0;
+  // colours of the set that can be seen on this ground (on a vivid ground the same list the marks use)
+  let set = (vivid(g) ? markCols(t, g) : t.colors).filter((x) => minR(x, g) >= 1.3);
+  if (!set.length) set = [textOn(t, g)];
+  const col = (i) => set[i % set.length];
+  if (motif === "arcs") {
+    // five open rings rising from under the frame, on the side away from the logo's neighbour (the source line)
+    const cx = rtl ? W - 250 : 250, cy = H + 150;
+    const rings = [0, 1, 2, 3, 4].map((i) => `<circle cx="${cx}" cy="${cy}" r="${210 + i * 58}" fill="none" stroke="${col(i)}" stroke-width="${9 - i}" stroke-opacity="${(0.95 - i * 0.12).toFixed(2)}"/>`).join("");
+    const dots = [0, 1, 2, 3, 4].map((i) => `<i style="display:block;width:${i ? 34 : 120}px;height:12px;border-radius:6px;background:${col(i)}"></i>`).join("");
+    return `<svg class="abs tail" data-tail="arcs" width="${W}" height="${H - TAIL_TOP}" viewBox="0 ${TAIL_TOP} ${W} ${H - TAIL_TOP}" style="left:0;top:${TAIL_TOP}px">${rings}</svg>
+      <div class="abs tail" style="inset-inline-end:72px;bottom:84px;display:flex;gap:12px">${dots}</div>`;
+  }
+  if (motif === "diag") {
+    // the slanted bands of the layout once more, then the last colour down to the edge
+    const yL = H - 96, yR = H - 300, pt = (pts) => pts.map(([x, y]) => `${rtl ? W - x : x}px ${y}px`).join(",");
+    const n = Math.min(4, set.length);
+    const bands = Array.from({ length: n }, (_, i) => `<div class="abs tail" style="inset:0;background:${col(i)};clip-path:polygon(${pt([[0, yL + i * 30], [W, yR + i * 30], [W, yR + i * 30 + 22], [0, yL + i * 30 + 22]])})"></div>`).join("");
+    return `${bands}<div class="abs tail" data-tail="diag" style="inset:0;background:${col(n)};clip-path:polygon(${pt([[0, yL + n * 30], [W, yR + n * 30], [W, H], [0, H]])})"></div>`;
+  }
+  // "bars": the colours of the set as bands that grow towards the edge
+  const hs = [82, 50, 30, 18, 10], gap = 14; let y = 0; // from the edge upwards
+  const rows = hs.map((h, i) => { const r = `<i style="position:absolute;left:0;right:0;bottom:${y}px;height:${h}px;background:${col(i)}"></i>`; y += h + gap; return r; }).join("");
+  return `<div class="abs tail" data-tail="bars" style="left:0;right:0;bottom:0;height:${y - gap}px">${rows}</div>`;
+}
+
 export const baseCss = (W, H) => `
 *{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums}
 [dir=rtl] *{font-variant-numeric:lining-nums tabular-nums}
