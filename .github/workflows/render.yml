@@ -1,6 +1,17 @@
 name: render
 # Triggered by the site (repository_dispatch "render") or by hand. Renders every item in the
 # payload with studio/render-job.mjs and uploads the files to the site's render-callback.
+#
+# [harakat 13, 8 Dec 2026] The new render method (panel switch «New render method» on the site):
+#   · a reel the site asks as "reel-motion" is made by the motion renderer (motion/, Remotion);
+#   · with stills "06c" in the payload, posts and stories are drawn in the rang 06c look.
+#   The renderers of before stay as the automatic fallback of both, item by item (see studio/render-job.mjs).
+#   A payload without these two is rendered exactly as before.
+# Time: a usual morning (15 items, two reels) took 10 to 13 minutes before; with two motion reels it is about
+#   12 to 18. The job limit is 40 minutes and it is only a ceiling: the installs have their own limits (15 minutes
+#   at the very worst) and the render itself starts no motion reel after RUN_BUDGET_MIN minus 8, so its worst
+#   case (a reel that passes its 8 minute limit, then the reel of before) ends near minute 22 of the render.
+#   The site waits 45 minutes for the files before it asks again.
 on:
   repository_dispatch:
     types: [render]
@@ -15,7 +26,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       MUSIC_REPO_TOKEN: ${{ secrets.MUSIC_REPO_TOKEN }}
     steps:
@@ -26,6 +37,7 @@ jobs:
       - name: Fetch reel music (private repo)
         if: ${{ env.MUSIC_REPO_TOKEN != '' }}
         continue-on-error: true
+        timeout-minutes: 3
         uses: actions/checkout@v4
         with:
           repository: dubilook/studio-music
@@ -37,13 +49,54 @@ jobs:
         run: mkdir -p assets/music && cp studio-music/*.mp3 studio-music/LICENSE.json assets/music/ && ls assets/music | wc -l
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Install deps
+      # OI-266: on 8 Dec 2026 a test run sat 26 minutes in one silent install step. So: one step per kind of install,
+      # a time limit on every step, three tries with a limit on every command, and the output is kept (no -qq, no
+      # --silent, no >/dev/null) so the log shows where it stopped.
+      - name: Install (system packages)
+        timeout-minutes: 5
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          cd studio && npm ci --silent || npm i --silent
-          npx playwright install --with-deps chromium >/dev/null
+          T0=$(date +%s)
+          # up to 3 tries, each with its own time limit; a hung download is killed and started again
+          try() { local n=1; until timeout "$1" "${@:2}"; do [ $n -ge 3 ] && return 1; echo "::warning::try $n failed or took too long (limit $1 s): ${*:2}"; n=$((n+1)); sleep 5; done; }
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o DPkg::Lock::Timeout=60"
+          try 60 sudo apt-get $APT update -q
+          command -v ffmpeg >/dev/null || try 120 sudo apt-get $APT install -y -q ffmpeg
+          ffmpeg -version | head -1
+          echo "::notice title=setup system::$(( $(date +%s) - T0 )) s"
+      - name: Install (stills)
+        timeout-minutes: 6
+        run: |
+          T0=$(date +%s)
+          try() { local n=1; until timeout "$1" "${@:2}"; do [ $n -ge 3 ] && return 1; echo "::warning::try $n failed or took too long (limit $1 s): ${*:2}"; n=$((n+1)); sleep 5; done; }
+          cd studio
+          try 90 npm ci --no-audit --no-fund
+          # the browser of the LOCKED playwright-core, not of the newest Playwright that `npx playwright` would fetch
+          # (2026-10-08 and 8 Dec 2026: the newest one has no browser for the locked version, and every render died)
+          try 150 node node_modules/playwright-core/cli.js install --with-deps chromium
+          node -e "console.log('playwright-core', require('playwright-core/package.json').version)"
+          echo "::notice title=setup stills::$(( $(date +%s) - T0 )) s"
+      # The motion renderer is an extra: when its install fails or takes too long, the run goes on and every reel of
+      # the day is made as before (render-job.mjs sees that it is missing and says so in the log and in the upload meta).
+      # The whole step ends by itself after 280 s, inside the step limit.
+      - name: Install (motion)
+        if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          T0=$(date +%s)
+          timeout --signal=KILL 280 bash -e <<'SH' || { echo "::warning title=motion install::failed or took too long: today's reels are made as before"; rm -rf motion/node_modules; exit 1; }
+          try() { local n=1; until timeout "$1" "${@:2}"; do [ $n -ge 2 ] && return 1; echo "::warning::try $n failed or took too long (limit $1 s): ${*:2}"; n=$((n+1)); sleep 5; done; }
+          try 60 sudo apt-get -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60 install -y -q libnss3 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          cd motion
+          try 100 npm ci --no-audit --no-fund
+          try 60 npx remotion browser ensure
+          npm run api
+          SH
+          echo "::notice title=setup motion::$(( $(date +%s) - T0 )) s"
       - name: Restore caches (background plate)
         uses: actions/cache@v4
+        timeout-minutes: 3
+        continue-on-error: true
         with:
           path: bg
           key: bg-plate-${{ hashFiles('assets/bg-source.mp4') }}
@@ -53,8 +106,12 @@ jobs:
           MANUAL: ${{ github.event.inputs.payload_json }}
         run: |
           if [ -n "$MANUAL" ]; then echo "$MANUAL" > payload.json; else echo "$PAYLOAD" > payload.json; fi
-          node -e "const p=require('./payload.json'); console.log('items:', (p.items||[]).length, 'brand:', p.brand)"
+          node -e "const p=require('./payload.json'); const it=p.items||[]; console.log('items:', it.length, 'brand:', p.brand, '· motion reels asked:', it.filter(i=>i.template==='reel-motion').length, '· stills:', p.stills||'as before', '· history lines:', (p.history||[]).length)"
       - name: Render + upload
+        timeout-minutes: 28
         env:
           IG_API_SECRET: ${{ secrets.IG_API_SECRET }}
+          # no motion reel is started after minute 8 of the render (16 minus the 8 minutes one reel may take)
+          RUN_BUDGET_MIN: "16"
+          MOTION_LIMIT_MIN: "8"
         run: node studio/render-job.mjs payload.json
