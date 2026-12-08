@@ -1,0 +1,105 @@
+name: render-motion-test
+# TEST ONLY (plan step 4, ENGINE-MOVE-PLAN part 7). Started by hand, never by the site.
+# Renders ONE test news from a test branch: the motion reel (Remotion, `motion/`) and its post and story (rang 06c).
+# Nothing is sent anywhere: no callback to the site, no Instagram secret. The files stay as an artifact of the run.
+# The live workflow `render.yml` and the branch `studio` are not touched by this file.
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "Which test news"
+        required: true
+        type: choice
+        default: "1104"
+        options: ["1087", "1104", "1104-ar", "airport"]
+      branch:
+        description: "Which test branch"
+        required: true
+        type: choice
+        default: motion-test
+        options: [motion-test, stills-test]
+concurrency:
+  group: render-motion-test
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ITEM: ${{ inputs.item }}
+      MUSIC_REPO_TOKEN: ${{ secrets.MUSIC_REPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.branch }}" }
+      # Same music source as the live workflow: the PRIVATE repo dubilook/studio-music. Without the secret the reel is silent.
+      - name: Fetch reel music (private repo)
+        if: ${{ env.MUSIC_REPO_TOKEN != '' }}
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: dubilook/studio-music
+          token: ${{ env.MUSIC_REPO_TOKEN }}
+          path: studio-music
+      - name: Place music and licence record
+        if: ${{ env.MUSIC_REPO_TOKEN != '' }}
+        continue-on-error: true
+        run: mkdir -p assets/music && cp studio-music/*.mp3 studio-music/LICENSE.json assets/music/ && ls assets/music | wc -l
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install (stills)
+        run: |
+          T0=$(date +%s)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          cd studio && npm ci --silent || npm i --silent
+          npx playwright install --with-deps chromium >/dev/null
+          echo "::notice title=setup stills::$(( $(date +%s) - T0 )) s"
+      - name: Install (motion)
+        if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        run: |
+          T0=$(date +%s)
+          sudo apt-get install -y -qq libnss3 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 >/dev/null
+          cd motion
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          npm run api
+          echo "::notice title=setup motion::$(( $(date +%s) - T0 )) s"
+      - name: Picker tests
+        if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        run: cd motion && node --test picker/pick.test.mjs
+      - name: Motion reel
+        if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        run: |
+          mkdir -p out
+          T0=$(date +%s)
+          node motion/render-reel.mjs "motion/test/item-$ITEM.json" "out/reel-$ITEM.mp4" --history "motion/test/history-$ITEM.json"
+          echo "::notice title=reel $ITEM::$(( $(date +%s) - T0 )) s of work · $(tr -d '\n' < "out/reel-$ITEM.timing.json")"
+          {
+            echo "### Reel $ITEM"
+            echo '```'
+            cat "out/reel-$ITEM.timing.json"
+            node -e "const p=require('./out/reel-$ITEM.plan.json');console.log('\ntheme', p.motion.theme, '· screens', p.motion.techniques.join(' '), '· ending', p.motion.end);for (const n of p.plan.notes||[]) console.log('note:', n)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Post and story (rang 06c)
+        run: |
+          JOB="motion/test/stills-$ITEM.json"
+          [ -f "$JOB" ] || JOB=studio/rang06c/sample-job.json
+          T0=$(date +%s)
+          node studio/stills06c.mjs "$JOB" out/stills
+          echo "::notice title=stills $ITEM::$(( $(date +%s) - T0 )) s · $(ls out/stills/*.jpg | wc -l) images"
+          {
+            echo "### Post and story"
+            echo '```'
+            cat out/stills/checks.json | head -c 6000
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the files
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-test-${{ inputs.item }}-run${{ github.run_number }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
