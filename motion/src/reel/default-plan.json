@@ -1,0 +1,217 @@
+{
+ "ok": true,
+ "id": 1104,
+ "day": "2026-11-27",
+ "kind": "reel",
+ "seed": 217223322,
+ "lang": "en",
+ "direction": "ltr",
+ "theme": "poppy",
+ "parts": [
+  {
+   "technique": "L03",
+   "props": {
+    "kicker": "LAUNCH",
+    "figure": 1.4,
+    "figureSuffix": "B",
+    "figureLabel": "Billion Dirham, Contract Value For 176 Villas",
+    "photo": "assets/items/photo-1104.jpg",
+    "place": "PALM JEBEL ALI",
+    "placeLine": "Villa Contract Value",
+    "closing": "VILLA DEAL"
+   },
+   "frames": 360
+  },
+  {
+   "technique": "L01",
+   "props": {
+    "captions": [
+     "Nakheel Awards 1.4 Billion Dirham Villa Deal"
+    ],
+    "beats": [
+     {
+      "word": "NAKHEEL",
+      "frames": 24,
+      "ground": "ink",
+      "enter": "blur",
+      "caption": [
+       0,
+       0
+      ]
+     },
+     {
+      "word": "AWARDS",
+      "frames": 22,
+      "ground": "paper",
+      "enter": "rise",
+      "caption": [
+       0,
+       1
+      ]
+     },
+     {
+      "word": "1.4 BILLION",
+      "frames": 43,
+      "ground": "ink",
+      "accent": true,
+      "enter": "slam",
+      "caption": [
+       0,
+       2
+      ]
+     },
+     {
+      "word": "DIRHAM",
+      "frames": 22,
+      "ground": "ink",
+      "enter": "track",
+      "caption": [
+       0,
+       4
+      ]
+     },
+     {
+      "word": "VILLA DEAL",
+      "frames": 42,
+      "ground": "paper",
+      "accent": true,
+      "enter": "slam",
+      "caption": [
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "frames": 163
+  },
+  {
+   "technique": "L05",
+   "props": {
+    "ideaFrames": 108,
+    "objectTone": "mono",
+    "tag": "LAUNCH",
+    "ideas": [
+     {
+      "small": "176 villas rise on",
+      "big": [
+       {
+        "t": "Palm Jebel Ali.",
+        "mark": "marker"
+       }
+      ],
+      "object": "assets/bank/house-3ccdd3fc4e92.png",
+      "move": "fromHorizon",
+      "size": 780
+     },
+     {
+      "small": "twice the size of",
+      "big": [
+       {
+        "t": "Palm Jumeirah",
+        "mark": "circle"
+       },
+       "when complete."
+      ],
+      "object": "assets/icons3d/cityscape.png",
+      "move": "fromCamera",
+      "size": 820
+     },
+     {
+      "small": "Dubai Holding's CEO calls it a defining destination in the city's",
+      "big": [
+       {
+        "t": "coastal growth.",
+        "mark": "marker"
+       }
+      ],
+      "object": "assets/bank/bar-chart-dbb282fea87a.png",
+      "move": "swing",
+      "size": 780
+     }
+    ]
+   },
+   "frames": 332
+  },
+  {
+   "technique": "L11",
+   "props": {
+    "icons": [
+     "house",
+     "key-round",
+     "map-pin",
+     "bank:coin",
+     "bank:building",
+     "file-text",
+     "handshake",
+     "bed-double",
+     "calendar",
+     "tag",
+     "lock"
+    ],
+    "count": 54,
+    "loopFrames": 300,
+    "shape": "house",
+    "title": [],
+    "kicker": ""
+   },
+   "frames": 215,
+   "offset": 60,
+   "closing": {
+    "lines": [
+     "WOULD YOU BET ON",
+     "PALM JEBEL ALI'S",
+     "NEXT VILLA LAUNCH?"
+    ],
+    "keyLine": 1,
+    "source": "Source: The National",
+    "date": "26 November 2026"
+   }
+  }
+ ],
+ "end": "A",
+ "techniques": [
+  "L03",
+  "L01",
+  "L05",
+  "L11"
+ ],
+ "slots": [
+  "opening",
+  "headline",
+  "idea",
+  "closing"
+ ],
+ "area": "Palm Jebel Ali",
+ "objects": [
+  "assets/bank/house-3ccdd3fc4e92.png",
+  "assets/icons3d/cityscape.png",
+  "assets/bank/bar-chart-dbb282fea87a.png"
+ ],
+ "frames": {
+  "body": 1070,
+  "end": 210,
+  "total": 1280
+ },
+ "seconds": 42.7,
+ "notes": [
+  "L09 dropped: the reel was longer than 45 s"
+ ],
+ "history": {
+  "day": "2026-11-27",
+  "kind": "reel",
+  "theme": "poppy",
+  "techniques": [
+   "L03",
+   "L01",
+   "L05",
+   "L11"
+  ],
+  "end": "A",
+  "objects": [
+   "assets/bank/house-3ccdd3fc4e92.png",
+   "assets/icons3d/cityscape.png",
+   "assets/bank/bar-chart-dbb282fea87a.png"
+  ]
+ }
+}

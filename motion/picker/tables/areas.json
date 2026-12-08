@@ -1,0 +1,718 @@
+{
+ "note": "Area name to map position for L09 (harakat 08). lat / lon are approximate centre points written by hand (good for a schematic map, not for navigation). The picker projects the chosen area and up to three well known neighbours (anchor: true) into the 1000 x 1000 map space of L09. Add a row to teach the picker a new area.",
+ "box": {
+  "x0": 230,
+  "x1": 790,
+  "y0": 270,
+  "y1": 770
+ },
+ "areas": [
+  {
+   "name": "Palm Jebel Ali",
+   "ar": "نخلة جبل علي",
+   "lat": 25.005,
+   "lon": 54.988,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "بالم جبل علي"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Jebel Ali",
+   "ar": "جبل علي",
+   "lat": 25.01,
+   "lon": 55.06,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Dubai South",
+   "ar": "دبي الجنوب",
+   "lat": 24.9,
+   "lon": 55.14,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Al Maktoum Airport",
+    "Al Maktoum International Airport",
+    "مطار آل مكتوم",
+    "دبي ساوث"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Expo City",
+   "ar": "مدينة إكسبو",
+   "lat": 24.962,
+   "lon": 55.15,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Expo City Dubai"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Dubai Investment Park",
+   "ar": "مجمع دبي للاستثمار",
+   "lat": 24.985,
+   "lon": 55.16,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "DIP"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Dubai Marina",
+   "ar": "دبي مارينا",
+   "lat": 25.08,
+   "lon": 55.14,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Marina",
+    "مرسى دبي"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "JBR",
+   "ar": "جي بي آر",
+   "lat": 25.078,
+   "lon": 55.133,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Jumeirah Beach Residence"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Bluewaters",
+   "ar": "بلوواترز",
+   "lat": 25.08,
+   "lon": 55.12,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Bluewaters Island"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "JLT",
+   "ar": "أبراج بحيرات جميرا",
+   "lat": 25.069,
+   "lon": 55.142,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Jumeirah Lake Towers"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Palm Jumeirah",
+   "ar": "نخلة جميرا",
+   "lat": 25.112,
+   "lon": 55.139,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "بالم جميرا"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Emirates Hills",
+   "ar": "تلال الإمارات",
+   "lat": 25.068,
+   "lon": 55.17,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "The Greens",
+   "ar": "ذا غرينز",
+   "lat": 25.094,
+   "lon": 55.17,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Al Furjan",
+   "ar": "الفرجان",
+   "lat": 25.025,
+   "lon": 55.15,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Discovery Gardens",
+   "ar": "ديسكفري جاردنز",
+   "lat": 25.04,
+   "lon": 55.14,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "JVC",
+   "ar": "قرية جميرا الدائرية",
+   "lat": 25.058,
+   "lon": 55.209,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Jumeirah Village Circle"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Dubai Sports City",
+   "ar": "مدينة دبي الرياضية",
+   "lat": 25.038,
+   "lon": 55.22,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Sports City"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Motor City",
+   "ar": "موتور سيتي",
+   "lat": 25.045,
+   "lon": 55.238,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Jumeirah Golf Estates",
+   "ar": "عقارات جميرا للجولف",
+   "lat": 25.02,
+   "lon": 55.2,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Damac Hills",
+   "ar": "داماك هيلز",
+   "lat": 25.027,
+   "lon": 55.253,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "DAMAC Hills"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Tilal Al Ghaf",
+   "ar": "تلال الغاف",
+   "lat": 25.02,
+   "lon": 55.23,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Arabian Ranches",
+   "ar": "المرابع العربية",
+   "lat": 25.055,
+   "lon": 55.265,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Town Square",
+   "ar": "تاون سكوير",
+   "lat": 25.01,
+   "lon": 55.29,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Al Barsha",
+   "ar": "البرشاء",
+   "lat": 25.107,
+   "lon": 55.2,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Barsha"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Dubai Hills",
+   "ar": "دبي هيلز",
+   "lat": 25.103,
+   "lon": 55.245,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Dubai Hills Estate"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Al Quoz",
+   "ar": "القوز",
+   "lat": 25.14,
+   "lon": 55.235,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Jumeirah",
+   "ar": "جميرا",
+   "lat": 25.2,
+   "lon": 55.24,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "City Walk",
+   "ar": "سيتي ووك",
+   "lat": 25.207,
+   "lon": 55.262,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Al Satwa",
+   "ar": "السطوة",
+   "lat": 25.22,
+   "lon": 55.272,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Satwa"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Business Bay",
+   "ar": "الخليج التجاري",
+   "lat": 25.186,
+   "lon": 55.264,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": true
+  },
+  {
+   "name": "Downtown Dubai",
+   "ar": "وسط مدينة دبي",
+   "lat": 25.195,
+   "lon": 55.274,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Downtown",
+    "Burj Khalifa",
+    "برج خليفة",
+    "داون تاون"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "DIFC",
+   "ar": "مركز دبي المالي العالمي",
+   "lat": 25.213,
+   "lon": 55.281,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Dubai International Financial Centre"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Meydan",
+   "ar": "ميدان",
+   "lat": 25.16,
+   "lon": 55.3,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "MBR City",
+   "ar": "مدينة محمد بن راشد",
+   "lat": 25.165,
+   "lon": 55.31,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Mohammed Bin Rashid City"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Sobha Hartland",
+   "ar": "شوبا هارتلاند",
+   "lat": 25.178,
+   "lon": 55.305,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Nad Al Sheba",
+   "ar": "ند الشبا",
+   "lat": 25.15,
+   "lon": 55.33,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Al Jaddaf",
+   "ar": "الجداف",
+   "lat": 25.218,
+   "lon": 55.33,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Jaddaf"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Dubai Creek Harbour",
+   "ar": "خور دبي",
+   "lat": 25.197,
+   "lon": 55.345,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Creek Harbour"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Bur Dubai",
+   "ar": "بر دبي",
+   "lat": 25.255,
+   "lon": 55.297,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Deira",
+   "ar": "ديرة",
+   "lat": 25.27,
+   "lon": 55.31,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": true
+  },
+  {
+   "name": "Dubai Islands",
+   "ar": "جزر دبي",
+   "lat": 25.3,
+   "lon": 55.3,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Dubai Airport",
+   "ar": "مطار دبي الدولي",
+   "lat": 25.253,
+   "lon": 55.365,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "DXB",
+    "Dubai International Airport"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Mirdif",
+   "ar": "مردف",
+   "lat": 25.22,
+   "lon": 55.42,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "International City",
+   "ar": "المدينة العالمية",
+   "lat": 25.165,
+   "lon": 55.41,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Dubai Silicon Oasis",
+   "ar": "واحة دبي للسيليكون",
+   "lat": 25.12,
+   "lon": 55.385,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Silicon Oasis"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Dubailand",
+   "ar": "دبي لاند",
+   "lat": 25.08,
+   "lon": 55.33,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "The Valley",
+   "ar": "ذا فالي",
+   "lat": 25.01,
+   "lon": 55.44,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Al Awir",
+   "ar": "العوير",
+   "lat": 25.17,
+   "lon": 55.54,
+   "city": "DUBAI, UAE",
+   "cityAr": "دبي، الإمارات",
+   "aliases": [
+    "Awir"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Saadiyat Island",
+   "ar": "جزيرة السعديات",
+   "lat": 24.54,
+   "lon": 54.43,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Saadiyat",
+    "Marsa Al Saadiyat",
+    "السعديات"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Yas Island",
+   "ar": "جزيرة ياس",
+   "lat": 24.49,
+   "lon": 54.61,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Yas"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Al Reem Island",
+   "ar": "جزيرة الريم",
+   "lat": 24.5,
+   "lon": 54.4,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Reem Island"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Al Maryah Island",
+   "ar": "جزيرة المارية",
+   "lat": 24.502,
+   "lon": 54.39,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Maryah Island",
+    "ADGM"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Abu Dhabi Corniche",
+   "ar": "كورنيش أبوظبي",
+   "lat": 24.47,
+   "lon": 54.33,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Corniche"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Hudayriyat Island",
+   "ar": "جزيرة الحديريات",
+   "lat": 24.42,
+   "lon": 54.35,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Hudayriyat"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Al Raha Beach",
+   "ar": "شاطئ الراحة",
+   "lat": 24.45,
+   "lon": 54.6,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Raha Beach"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Khalifa City",
+   "ar": "مدينة خليفة",
+   "lat": 24.42,
+   "lon": 54.58,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Masdar City",
+   "ar": "مدينة مصدر",
+   "lat": 24.43,
+   "lon": 54.62,
+   "city": "ABU DHABI, UAE",
+   "cityAr": "أبوظبي، الإمارات",
+   "aliases": [
+    "Masdar"
+   ],
+   "anchor": false
+  },
+  {
+   "name": "Aljada",
+   "ar": "الجادة",
+   "lat": 25.31,
+   "lon": 55.47,
+   "city": "SHARJAH, UAE",
+   "cityAr": "الشارقة، الإمارات",
+   "aliases": [],
+   "anchor": true
+  },
+  {
+   "name": "Muwaileh",
+   "ar": "مويلح",
+   "lat": 25.3,
+   "lon": 55.46,
+   "city": "SHARJAH, UAE",
+   "cityAr": "الشارقة، الإمارات",
+   "aliases": [],
+   "anchor": false
+  },
+  {
+   "name": "Al Khan",
+   "ar": "الخان",
+   "lat": 25.33,
+   "lon": 55.37,
+   "city": "SHARJAH, UAE",
+   "cityAr": "الشارقة، الإمارات",
+   "aliases": [],
+   "anchor": true
+  },
+  {
+   "name": "Al Majaz",
+   "ar": "المجاز",
+   "lat": 25.325,
+   "lon": 55.385,
+   "city": "SHARJAH, UAE",
+   "cityAr": "الشارقة، الإمارات",
+   "aliases": [],
+   "anchor": true
+  },
+  {
+   "name": "Al Marjan Island",
+   "ar": "جزيرة المرجان",
+   "lat": 25.67,
+   "lon": 55.74,
+   "city": "RAS AL KHAIMAH, UAE",
+   "cityAr": "رأس الخيمة، الإمارات",
+   "aliases": [
+    "Marjan Island"
+   ],
+   "anchor": true
+  },
+  {
+   "name": "Mina Al Arab",
+   "ar": "ميناء العرب",
+   "lat": 25.72,
+   "lon": 55.82,
+   "city": "RAS AL KHAIMAH, UAE",
+   "cityAr": "رأس الخيمة، الإمارات",
+   "aliases": [],
+   "anchor": true
+  },
+  {
+   "name": "Al Hamra",
+   "ar": "الحمرا",
+   "lat": 25.69,
+   "lon": 55.78,
+   "city": "RAS AL KHAIMAH, UAE",
+   "cityAr": "رأس الخيمة، الإمارات",
+   "aliases": [
+    "Al Hamra Village"
+   ],
+   "anchor": true
+  }
+ ]
+}

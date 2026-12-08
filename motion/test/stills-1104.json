@@ -1,0 +1,27 @@
+{
+ "day": "2026-11-27",
+ "items": [
+  {
+   "id": "1104",
+   "format": "image",
+   "template": "post-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "source": "THE NATIONAL",
+    "date": "2026-11-26",
+    "dm_keyword": "Coral",
+    "photo": "https://images.unsplash.com/photo-1785910723802-99967d4fa265?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8MTd8fGx1eHVyeSUyMHZpbGxhJTIwcG9vbHNpZGUlMjBuaWdodHxlbnwxfHx8fDE3OTI5ODU1MDF8MA&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "headline": "Nakheel Awards 1.4 Billion Dirham Palm Jebel Ali Deal",
+    "red": [
+     "1.4 Billion Dirham"
+    ],
+    "summary": "The deal covers 176 villas, 128 beach and 48 coral homes, across fronds A to D.",
+    "event_key": "nakheel|launch|1.4-billion-dirham-176-villas-palm-jebel-ali|2026-w48"
+   },
+   "override": {
+    "theme": "poppy"
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "news_index": 0,
+ "kicker": "INFRASTRUCTURE",
+ "hook": "97% Of Business Leaders Back UAE Infrastructure",
+ "hookGold": "UAE Infrastructure",
+ "sub": "HSBC: a 190 Billion US Dollar pipeline puts the UAE at the centre of Gulf infrastructure.",
+ "statLabelShort": "UAE PROJECT PIPELINE",
+ "chart": {
+  "unit": "%",
+  "bars": [
+   {
+    "label": "See UAE As Attractive",
+    "label_fa": "امارات را جذاب می‌دانند",
+    "value": 97,
+    "color": "gold"
+   },
+   {
+    "label": "Targeting UAE Capex",
+    "label_fa": "هدف‌گذاری سرمایه در امارات",
+    "value": 71,
+    "color": "blue"
+   }
+  ]
+ },
+ "statValue": null,
+ "statUnit": null,
+ "statLabel": null,
+ "detail": "HSBC surveyed 1,626 business leaders and 818 investors; the UAE holds about 22% of the region's project pipeline.",
+ "takeaway": "HSBC says delivery speed, not capital access, will now decide how fast UAE infrastructure projects move forward.",
+ "question": "Which UAE infrastructure project are investors watching closest?",
+ "id": 1087,
+ "lang": "en",
+ "category": "property",
+ "dm_keyword": "Backed",
+ "photo": "assets/items/photo-1087.jpg",
+ "photo_credit": "Photo: Troy Mortier / Unsplash",
+ "url": "https://economymiddleeast.com/news/97-percent-of-global-business-leaders-back-uae-infrastructure-investment-as-71-percent-target-capital-spending/",
+ "source": "ECONOMY MIDDLE EAST",
+ "date": "2026-11-25",
+ "trial": false,
+ "day": "2026-11-26"
+}

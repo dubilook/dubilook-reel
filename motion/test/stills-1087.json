@@ -1,0 +1,27 @@
+{
+ "day": "2026-11-27",
+ "items": [
+  {
+   "id": "1087",
+   "format": "image",
+   "template": "post-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "source": "ECONOMY MIDDLE EAST",
+    "date": "2026-11-25",
+    "dm_keyword": "Backed",
+    "photo": "https://images.unsplash.com/photo-1585110587043-36d457f3e803?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8OHx8Y29uc3RydWN0aW9uJTIwc2l0ZSUyMGhlYXZ5JTIwbWFjaGluZXJ5fGVufDF8fHx8MTc5Mjk4NTUxMnww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "headline": "97% Of Global Leaders Back UAE Infrastructure",
+    "red": [
+     "97%"
+    ],
+    "summary": "HSBC found 71% of business leaders are directing infrastructure capital spending toward the UAE through 2028.",
+    "event_key": "hsbc|survey|97-percent-business-leaders-back-uae-infrastructure|2026-w48"
+   },
+   "override": {
+    "theme": "stats"
+   }
+  }
+ ]
+}

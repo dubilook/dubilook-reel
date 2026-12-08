@@ -1,0 +1,17 @@
+[
+ {
+  "day": "2026-11-26",
+  "kind": "reel",
+  "theme": "stats",
+  "techniques": [
+   "L02",
+   "L01",
+   "L05",
+   "L11"
+  ],
+  "end": "B",
+  "objects": [
+   "assets/icons3d/cityscape.png"
+  ]
+ }
+]

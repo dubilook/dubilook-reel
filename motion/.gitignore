@@ -1,0 +1,14 @@
+node_modules/
+out/
+# fetched at render time, never stored
+public/assets/items/
+# these arrive from the private asset repo (plan part 4), never from this one
+public/assets/bank/
+public/assets/photos/
+public/assets/overlays/
+public/assets/engine/*.mp3
+# built from the clips by `npm run api`
+picker/clip-api.cjs
+# the owner's logo motion is part of the reel (the engine ignores mp4 files by default)
+!public/assets/engine/logo-end-dark.mp4
+!public/assets/engine/logo-end-light.mp4

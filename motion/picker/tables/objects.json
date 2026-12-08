@@ -1,0 +1,401 @@
+{
+ "note": "Category to object image for L05 (harakat 08). Rule of the picker: L05 is a candidate only when the category has at least 12 objects, an object is picked by matching its tags to the words of the idea, and an object used in the last 14 days is never picked again. Every file here is in the lab today (bank pieces without the flag «licence: check», Fluent Emoji 3D under MIT). `missing` lists subjects that came up in real items of November 2026 and have no object yet; add transparent PNG pieces from the bank to grow the table.",
+ "min": 12,
+ "objects": [
+  {
+   "file": "assets/bank/house-3ccdd3fc4e92.png",
+   "tags": [
+    "home",
+    "villa",
+    "house",
+    "villas",
+    "homes",
+    "residential"
+   ]
+  },
+  {
+   "file": "assets/bank/house-8cc121c0d3ee.png",
+   "tags": [
+    "home",
+    "house",
+    "housing",
+    "homes",
+    "family"
+   ]
+  },
+  {
+   "file": "assets/bank/key-9a0db34d50b4.png",
+   "tags": [
+    "key",
+    "handover",
+    "keys",
+    "owner",
+    "buyer",
+    "tenant"
+   ]
+  },
+  {
+   "file": "assets/bank/key-3b9d292f85b7.png",
+   "tags": [
+    "key",
+    "rent",
+    "lease",
+    "renewal",
+    "tenant"
+   ]
+  },
+  {
+   "file": "assets/bank/building-826dd78384a1.png",
+   "tags": [
+    "tower",
+    "building",
+    "apartment",
+    "office",
+    "developer"
+   ],
+   "general": true
+  },
+  {
+   "file": "assets/bank/money-08d3c61c6760.png",
+   "tags": [
+    "money",
+    "deal",
+    "billion",
+    "million",
+    "price",
+    "sales",
+    "profit"
+   ]
+  },
+  {
+   "file": "assets/bank/lock-a2f8852ce58f.png",
+   "tags": [
+    "law",
+    "rule",
+    "escrow",
+    "security",
+    "protect"
+   ]
+  },
+  {
+   "file": "assets/bank/calculator-d80476f98cbb.png",
+   "tags": [
+    "fee",
+    "cost",
+    "mortgage",
+    "rate",
+    "yield",
+    "percent"
+   ]
+  },
+  {
+   "file": "assets/bank/clock-1161197265d5.png",
+   "tags": [
+    "time",
+    "deadline",
+    "delay",
+    "hours",
+    "speed"
+   ]
+  },
+  {
+   "file": "assets/bank/hourglass-053a4b65f79a.png",
+   "tags": [
+    "wait",
+    "notice",
+    "days",
+    "years",
+    "permit"
+   ]
+  },
+  {
+   "file": "assets/bank/bar-chart-dbb282fea87a.png",
+   "tags": [
+    "growth",
+    "index",
+    "report",
+    "survey",
+    "market",
+    "data"
+   ],
+   "general": true
+  },
+  {
+   "file": "assets/icons3d/house.png",
+   "tags": [
+    "home",
+    "villa",
+    "house",
+    "homes"
+   ]
+  },
+  {
+   "file": "assets/icons3d/houses.png",
+   "tags": [
+    "community",
+    "villas",
+    "homes",
+    "units",
+    "neighbourhood"
+   ],
+   "general": true
+  },
+  {
+   "file": "assets/icons3d/key.png",
+   "tags": [
+    "key",
+    "handover",
+    "rent",
+    "lease"
+   ]
+  },
+  {
+   "file": "assets/icons3d/office-building.png",
+   "tags": [
+    "office",
+    "tower",
+    "company",
+    "business",
+    "leaders"
+   ],
+   "general": true
+  },
+  {
+   "file": "assets/icons3d/building-classical.png",
+   "tags": [
+    "government",
+    "court",
+    "authority",
+    "bank",
+    "law",
+    "municipality"
+   ]
+  },
+  {
+   "file": "assets/icons3d/cityscape.png",
+   "tags": [
+    "city",
+    "skyline",
+    "dubai",
+    "infrastructure",
+    "project",
+    "island",
+    "palm",
+    "coastal",
+    "destination",
+    "emirate",
+    "abu",
+    "sharjah"
+   ],
+   "general": true
+  },
+  {
+   "file": "assets/icons3d/coin.png",
+   "tags": [
+    "dirham",
+    "price",
+    "value",
+    "fee",
+    "cost"
+   ]
+  },
+  {
+   "file": "assets/icons3d/money-bag.png",
+   "tags": [
+    "billion",
+    "deal",
+    "investment",
+    "contract",
+    "fund",
+    "capital"
+   ]
+  },
+  {
+   "file": "assets/icons3d/handshake.png",
+   "tags": [
+    "deal",
+    "agreement",
+    "contract",
+    "award",
+    "partnership"
+   ]
+  },
+  {
+   "file": "assets/icons3d/document.png",
+   "tags": [
+    "contract",
+    "licence",
+    "law",
+    "permit",
+    "report"
+   ]
+  },
+  {
+   "file": "assets/icons3d/memo.png",
+   "tags": [
+    "rule",
+    "notice",
+    "register",
+    "application",
+    "visa"
+   ]
+  },
+  {
+   "file": "assets/icons3d/calendar.png",
+   "tags": [
+    "date",
+    "year",
+    "month",
+    "quarter",
+    "deadline",
+    "open"
+   ]
+  },
+  {
+   "file": "assets/icons3d/hourglass.png",
+   "tags": [
+    "wait",
+    "time",
+    "years",
+    "construction"
+   ]
+  },
+  {
+   "file": "assets/icons3d/check.png",
+   "tags": [
+    "approved",
+    "complete",
+    "ready",
+    "passed",
+    "first"
+   ]
+  },
+  {
+   "file": "assets/icons3d/map-pin.png",
+   "tags": [
+    "area",
+    "location",
+    "district",
+    "where",
+    "site"
+   ]
+  },
+  {
+   "file": "assets/icons3d/car.png",
+   "tags": [
+    "road",
+    "traffic",
+    "transport",
+    "tunnel",
+    "drive"
+   ]
+  }
+ ],
+ "categories": {
+  "property": [
+   "assets/bank/house-3ccdd3fc4e92.png",
+   "assets/bank/house-8cc121c0d3ee.png",
+   "assets/bank/key-9a0db34d50b4.png",
+   "assets/bank/key-3b9d292f85b7.png",
+   "assets/bank/building-826dd78384a1.png",
+   "assets/bank/money-08d3c61c6760.png",
+   "assets/bank/lock-a2f8852ce58f.png",
+   "assets/bank/calculator-d80476f98cbb.png",
+   "assets/bank/clock-1161197265d5.png",
+   "assets/bank/hourglass-053a4b65f79a.png",
+   "assets/bank/bar-chart-dbb282fea87a.png",
+   "assets/icons3d/house.png",
+   "assets/icons3d/houses.png",
+   "assets/icons3d/key.png",
+   "assets/icons3d/office-building.png",
+   "assets/icons3d/building-classical.png",
+   "assets/icons3d/cityscape.png",
+   "assets/icons3d/coin.png",
+   "assets/icons3d/money-bag.png",
+   "assets/icons3d/handshake.png",
+   "assets/icons3d/document.png",
+   "assets/icons3d/memo.png",
+   "assets/icons3d/calendar.png",
+   "assets/icons3d/hourglass.png",
+   "assets/icons3d/check.png",
+   "assets/icons3d/map-pin.png",
+   "assets/icons3d/car.png"
+  ],
+  "uae": [
+   "assets/bank/building-826dd78384a1.png",
+   "assets/bank/money-08d3c61c6760.png",
+   "assets/bank/lock-a2f8852ce58f.png",
+   "assets/bank/calculator-d80476f98cbb.png",
+   "assets/bank/clock-1161197265d5.png",
+   "assets/bank/hourglass-053a4b65f79a.png",
+   "assets/bank/bar-chart-dbb282fea87a.png",
+   "assets/icons3d/house.png",
+   "assets/icons3d/houses.png",
+   "assets/icons3d/key.png",
+   "assets/icons3d/office-building.png",
+   "assets/icons3d/building-classical.png",
+   "assets/icons3d/cityscape.png",
+   "assets/icons3d/coin.png",
+   "assets/icons3d/money-bag.png",
+   "assets/icons3d/handshake.png",
+   "assets/icons3d/document.png",
+   "assets/icons3d/memo.png",
+   "assets/icons3d/calendar.png",
+   "assets/icons3d/hourglass.png",
+   "assets/icons3d/check.png",
+   "assets/icons3d/map-pin.png",
+   "assets/icons3d/car.png"
+  ],
+  "education": [
+   "assets/bank/house-3ccdd3fc4e92.png",
+   "assets/bank/house-8cc121c0d3ee.png",
+   "assets/bank/key-9a0db34d50b4.png",
+   "assets/bank/key-3b9d292f85b7.png",
+   "assets/bank/building-826dd78384a1.png",
+   "assets/bank/money-08d3c61c6760.png",
+   "assets/bank/lock-a2f8852ce58f.png",
+   "assets/bank/calculator-d80476f98cbb.png",
+   "assets/bank/clock-1161197265d5.png",
+   "assets/bank/hourglass-053a4b65f79a.png",
+   "assets/bank/bar-chart-dbb282fea87a.png",
+   "assets/icons3d/house.png",
+   "assets/icons3d/houses.png",
+   "assets/icons3d/key.png",
+   "assets/icons3d/office-building.png",
+   "assets/icons3d/building-classical.png",
+   "assets/icons3d/cityscape.png",
+   "assets/icons3d/coin.png",
+   "assets/icons3d/money-bag.png",
+   "assets/icons3d/handshake.png",
+   "assets/icons3d/document.png",
+   "assets/icons3d/memo.png",
+   "assets/icons3d/calendar.png",
+   "assets/icons3d/hourglass.png",
+   "assets/icons3d/check.png",
+   "assets/icons3d/map-pin.png",
+   "assets/icons3d/car.png"
+  ]
+ },
+ "missing": [
+  "aircraft / airport",
+  "construction crane",
+  "yacht / marina boat",
+  "palm tree / island",
+  "hotel / suitcase (tourism)",
+  "metro / train",
+  "bridge",
+  "school / university",
+  "hospital",
+  "shopping bag / mall",
+  "solar panel / energy",
+  "container ship / port",
+  "gavel (court)",
+  "passport / visa",
+  "percent sign 3D",
+  "gold bar",
+  "sold / for rent sign",
+  "sofa / interior",
+  "swimming pool",
+  "golf flag"
+ ]
+}

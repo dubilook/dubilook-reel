@@ -1,0 +1,27 @@
+{
+ "day": "2026-11-27",
+ "items": [
+  {
+   "id": "airport",
+   "format": "image",
+   "template": "post-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "source": "THE NATIONAL",
+    "date": "2026-11-26",
+    "dm_keyword": "Cargo",
+    "photo": "https://images.unsplash.com/photo-1597399069243-e782acdca4d6?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8MTR8fGNvbnN0cnVjdGlvbiUyMHNpdGUlMjBoZWF2eSUyMG1hY2hpbmVyeXxlbnwxfHx8fDE3OTI5ODU1MTJ8MA&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "headline": "Dubai Awards 56.5 Billion Dirham Airport Contracts",
+    "red": [
+     "56.5 Billion Dirham"
+    ],
+    "summary": "Sheikh Hamdan announced the deal for Al Maktoum Airport, designed to handle 260 million passengers a year.",
+    "event_key": "dubai-aviation-city|infrastructure|56.5-billion-dirham-al-maktoum-airport|2026-w48"
+   },
+   "override": {
+    "theme": "statsAurora"
+   }
+  }
+ ]
+}
