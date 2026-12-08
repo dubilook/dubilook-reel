@@ -5,6 +5,8 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { TH, groundOf, baseCss, fontsCss, badge, UPPER, digits, tail, TAIL, solid } from "./base.mjs";
 import { FACT_LAYOUTS } from "./facts.mjs";
@@ -60,6 +62,17 @@ export async function makeRenderer({ browser: given, chromium, executablePath } 
   if (!browser) {
     const pw = chromium || (await import("playwright-core")).chromium;
     const exe = executablePath || process.env.CHROME_PATH || (process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : undefined);
+    // With no Chrome given, Playwright starts the browser of ITS OWN version. A workflow step like `npx playwright install`
+    // fetches the browser of the NEWEST Playwright instead (8 Dec 2026: 1.65 against the locked 1.63, every still died in
+    // 1 s with "Executable doesn't exist"). So the browser of the version that is really loaded is installed here; when it
+    // is already there this takes a moment and downloads nothing. `render-job.mjs` does the same for the live renders.
+    if (!(exe && fs.existsSync(exe))) {
+      try {
+        const cli = path.join(path.dirname(createRequire(import.meta.url).resolve("playwright-core/package.json")), "cli.js");
+        const r = spawnSync(process.execPath, [cli, "install", "chromium"], { stdio: "inherit" });
+        if (r.status !== 0) console.warn("! the browser of the loaded playwright-core could not be installed (exit " + r.status + ")");
+      } catch (e) { console.warn("! playwright-core cli not found: " + e.message); }
+    }
     browser = await pw.launch({ executablePath: exe && fs.existsSync(exe) ? exe : undefined }); own = true;
   }
   const page = await browser.newPage();
