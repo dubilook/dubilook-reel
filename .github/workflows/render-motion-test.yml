@@ -1,26 +1,29 @@
 name: render-motion-test
 run-name: "motion test · ${{ inputs.item }} · ${{ inputs.branch }} · run ${{ github.run_number }}"
-# TEST ONLY (plan step 4, ENGINE-MOVE-PLAN part 7). Started by hand, never by the site.
-# Renders ONE test news from a test branch: the motion reel (Remotion, `motion/`) and its post and story (rang 06c).
+# TEST ONLY (ENGINE-MOVE-PLAN part 7). Started by hand, never by the site.
 # Nothing is sent anywhere: no callback to the site, no Instagram secret. The files stay as an artifact of the run.
-# The live workflow `render.yml` and the branch `studio` are not touched by this file.
+#   item = one test news      its motion reel (motion/render-reel.mjs) and its post and story (rang 06c)
+#   item = day-1118           a WHOLE day through the live path, studio/render-job.mjs, with RENDER_DRY_DIR: the real
+#                             delivery of 18 Nov 2026 (29 items, two motion reels, 06c stills), fallbacks and time budget
+#   item = photo              the news whose plan keeps the photo screen (L03 with the news photo)
+# The install steps are the ones of the live workflow `render.yml`, word for word.
 on:
   workflow_dispatch:
     inputs:
       item:
-        description: "Which test news"
+        description: "Which test"
         required: true
         type: choice
-        default: "1104"
-        options: ["1087", "1104", "1104-ar", "airport"]
+        default: "day-1118"
+        options: ["day-1118", "photo", "1104-ar", "1104", "1087", "airport"]
       branch:
-        description: "Which test branch"
+        description: "Which branch"
         required: true
         type: choice
         default: motion-test
-        options: [motion-test]
-# One line per test news: GitHub keeps only ONE waiting run in a group, so with a single group a run that was still
-# waiting was dropped when the next one was started (8 Dec 2026, run 2). Different news now run side by side.
+        options: [motion-test, studio]
+# One line per test: GitHub keeps only ONE waiting run in a group, so with a single group a run that was still
+# waiting was dropped when the next one was started (8 Dec 2026, run 2). Different tests run side by side.
 concurrency:
   group: render-motion-test-${{ inputs.item }}
   cancel-in-progress: false
@@ -29,7 +32,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       ITEM: ${{ inputs.item }}
       MUSIC_REPO_TOKEN: ${{ secrets.MUSIC_REPO_TOKEN }}
@@ -40,6 +43,7 @@ jobs:
       - name: Fetch reel music (private repo)
         if: ${{ env.MUSIC_REPO_TOKEN != '' }}
         continue-on-error: true
+        timeout-minutes: 3
         uses: actions/checkout@v4
         with:
           repository: dubilook/studio-music
@@ -51,30 +55,78 @@ jobs:
         run: mkdir -p assets/music && cp studio-music/*.mp3 studio-music/LICENSE.json assets/music/ && ls assets/music | wc -l
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Install (stills)
+      # OI-266: on 8 Dec 2026 a test run sat 26 minutes in one silent install step. So: one step per kind of install,
+      # a time limit on every step, three tries with a limit on every command, and the output is kept (no -qq, no
+      # --silent, no >/dev/null) so the log shows where it stopped.
+      - name: Install (system packages)
+        timeout-minutes: 5
         run: |
           T0=$(date +%s)
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          cd studio && npm ci --silent || npm i --silent
+          # up to 3 tries, each with its own time limit; a hung download is killed and started again
+          try() { local n=1; until timeout "$1" "${@:2}"; do [ $n -ge 3 ] && return 1; echo "::warning::try $n failed or took too long (limit $1 s): ${*:2}"; n=$((n+1)); sleep 5; done; }
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o DPkg::Lock::Timeout=60"
+          try 60 sudo apt-get $APT update -q
+          command -v ffmpeg >/dev/null || try 120 sudo apt-get $APT install -y -q ffmpeg
+          ffmpeg -version | head -1
+          echo "::notice title=setup system::$(( $(date +%s) - T0 )) s"
+      - name: Install (stills)
+        timeout-minutes: 6
+        run: |
+          T0=$(date +%s)
+          try() { local n=1; until timeout "$1" "${@:2}"; do [ $n -ge 3 ] && return 1; echo "::warning::try $n failed or took too long (limit $1 s): ${*:2}"; n=$((n+1)); sleep 5; done; }
+          cd studio
+          try 90 npm ci --no-audit --no-fund
           # the browser of the LOCKED playwright-core, not of the newest Playwright that `npx playwright` would fetch
-          node node_modules/playwright-core/cli.js install --with-deps chromium >/dev/null
+          # (2026-10-08 and 8 Dec 2026: the newest one has no browser for the locked version, and every render died)
+          try 150 node node_modules/playwright-core/cli.js install --with-deps chromium
           node -e "console.log('playwright-core', require('playwright-core/package.json').version)"
           echo "::notice title=setup stills::$(( $(date +%s) - T0 )) s"
+      # The motion renderer is an extra: when its install fails or takes too long, the run goes on and every reel of
+      # the day is made as before (render-job.mjs sees that it is missing and says so in the log and in the upload meta).
+      # The whole step ends by itself after 280 s, inside the step limit.
       - name: Install (motion)
         if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        timeout-minutes: 6
         run: |
           T0=$(date +%s)
-          sudo apt-get install -y -qq libnss3 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 >/dev/null
+          timeout --signal=KILL 280 bash -e <<'SH' || { echo "::warning title=motion install::failed or took too long: today's reels are made as before"; rm -rf motion/node_modules; exit 1; }
+          try() { local n=1; until timeout "$1" "${@:2}"; do [ $n -ge 2 ] && return 1; echo "::warning::try $n failed or took too long (limit $1 s): ${*:2}"; n=$((n+1)); sleep 5; done; }
+          try 60 sudo apt-get -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60 install -y -q libnss3 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
           cd motion
-          npm ci --no-audit --no-fund
-          npx remotion browser ensure
+          try 100 npm ci --no-audit --no-fund
+          try 60 npx remotion browser ensure
           npm run api
+          SH
           echo "::notice title=setup motion::$(( $(date +%s) - T0 )) s"
       - name: Picker tests
         if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        timeout-minutes: 3
         run: cd motion && node --test picker/pick.test.mjs
+      # ---- a whole day through the live path, nothing sent
+      - name: Whole day (render-job, dry)
+        if: ${{ startsWith(inputs.item, 'day-') }}
+        timeout-minutes: 28
+        env:
+          RENDER_DRY_DIR: out/day
+          STILLS_LOG: out/day-stills.json
+          RUN_BUDGET_MIN: "16"
+          MOTION_LIMIT_MIN: "8"
+        run: |
+          mkdir -p out
+          T0=$(date +%s)
+          node studio/render-job.mjs "motion/test/$ITEM.json" 2>&1 | tee out/day-log.txt
+          echo "::notice title=$ITEM::$(( $(date +%s) - T0 )) s for the whole day · $(ls out/day | wc -l) files"
+          {
+            echo "### Whole day $ITEM"
+            echo '```'
+            node -e "const m=require('./out/day/manifest.json');console.log('minutes', m.minutes, '· done', m.done.length, '· failed', m.failed.length, '· files', m.files.length, '· fallbacks', m.fallbacks.length);for(const p of m.plans)console.log('reel:', p.kind, p.theme, p.techniques.join(' '), 'ending', p.end);for(const f of m.fallbacks)console.log('FALLBACK', f.item, f.file, f.why);for(const f of m.failed)console.log('FAILED', f.item, f.error)"
+            grep -E "rang 06c|new render method|classic:" out/day-log.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      # ---- one test news
       - name: Motion reel
-        if: ${{ hashFiles('motion/package-lock.json') != '' }}
+        if: ${{ !startsWith(inputs.item, 'day-') && hashFiles('motion/package-lock.json') != '' }}
+        timeout-minutes: 12
         run: |
           mkdir -p out
           T0=$(date +%s)
@@ -88,6 +140,8 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Post and story (rang 06c)
+        if: ${{ !startsWith(inputs.item, 'day-') }}
+        timeout-minutes: 5
         run: |
           JOB="motion/test/stills-$ITEM.json"
           [ -f "$JOB" ] || JOB=studio/rang06c/sample-job.json
