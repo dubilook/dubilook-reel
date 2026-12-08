@@ -19,6 +19,8 @@ let complete = null;
 const server = http.createServer((req, res) => {
   const chunks = []; req.on("data", (c) => chunks.push(c)); req.on("end", async () => {
     const body = Buffer.concat(chunks);
+    // rang 06c: the item's own photo, as the site's /media URL would serve it
+    if (req.method === "GET") { res.writeHead(200, { "Content-Type": "image/jpeg" }); res.end(fs.readFileSync(path.join(ROOT, "assets/dubai-night.jpg"))); return; }
     if (req.url.endsWith("/render-complete")) { complete = JSON.parse(body.toString()); res.end("{}"); return; }
     const fd = await new Request("http://x", { method: "POST", headers: { "content-type": req.headers["content-type"] }, body }).formData();
     const file = fd.get("file"), bytes = Buffer.from(await file.arrayBuffer());
@@ -47,11 +49,15 @@ const payload = { brand: "test", job: 1, callback: cb, day: "2026-10-16", items:
       steps: Array.from({ length: 9 }, (_, k) => ({ title: "Check " + (k + 1), body: "Look at the Ejari record." })), cta: "Save this", dm_keyword: "Tenant" } },
   { id: 8, format: "carousel", template: "edu-checklist", data: { kind: "checklist", headline: "Two checks", red: [], subtitle: "",
       steps: [{ title: "One", body: "A." }, { title: "Two", body: "B." }], cta: "Save this" } },
+  // rang 06c (8 Dec 2026): a news WITH its own photo is drawn by the 06c layouts, same files and positions; its story
+  // (no photo of its own) borrows the photo and gets the same layout, theme and ground
+  { id: 10, format: "image", template: "post-news", data: { ...news, headline: "Dubai Marina rents climb 12% in a year", red: ["12%"], dm_keyword: "Marina", photo: cb.replace(/ig\/api\/render-callback$/, "photo.jpg") } },
+  { id: 11, format: "story", template: "story-news", data: { ...news, headline: "Dubai Marina rents climb 12% in a year", red: ["12%"], also_post: true } },
   { id: 4, format: "image", template: "edu-law", data: { kind: "law", headline: "Your landlord needs 12 months notice", red: ["12 months"], body: "Notice by notary.", ref: "Law No. 26 of 2007", source: "DLD", dm_keyword: "Notice" } },
 ] };
 const pf = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "rjob-")), "payload.json");
 fs.writeFileSync(pf, JSON.stringify(payload));
-const child = spawn(process.execPath, [path.join(ROOT, "studio/render-job.mjs"), pf], { env: { ...process.env, IG_API_SECRET: "t" }, stdio: ["ignore", "inherit", "inherit"] });
+const child = spawn(process.execPath, [path.join(ROOT, "studio/render-job.mjs"), pf], { env: { ...process.env, IG_API_SECRET: "t", STILLS_LOG: pf + ".stills.json" }, stdio: ["ignore", "inherit", "inherit"] });
 const code = await new Promise((r) => child.on("exit", r));
 server.close();
 
@@ -59,7 +65,7 @@ let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log("  ✗ " + m); } };
 const find = (item, pos) => got.find((g) => g.item === item && g.position === pos);
 ok(code === 0, "render-job exit " + code);
-ok(complete && complete.items.length === 9, "render-complete lists 9 items: " + JSON.stringify(complete));
+ok(complete && complete.items.length === 11, "render-complete lists 11 items: " + JSON.stringify(complete));
 const poster = fs.readFileSync(path.join(ROOT, "assets", "end-poster.jpg"));
 // decode the uploaded JPEGs in a browser and look at the top-LEFT corner (gold = the badge; fix pack 1.5 #9 moved it there)
 const exe = process.env.CHROME_PATH || (process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : undefined);
@@ -88,8 +94,18 @@ ok(m1 && gold(await corner(m1)), "image post with keyword: no corner badge");
 ok(find(1, 40) && find(1, 40).meta.variant === "clean" && !gold(await corner(find(1, 40))), "#8 image post: no badge-free clean copy at 40");
 ok(find(2, 0) && !gold(await corner(find(2, 0))), "image post WITHOUT keyword has a gold corner");
 ok(!got.some((g) => g.item === 2 && g.meta.variant === "clean"), "#8 a post without keyword needs no clean copy");
-ok(find(4, 0) && gold(await corner(find(4, 0))), "edu card with keyword: no corner badge");
-ok(find(4, 40) && !gold(await corner(find(4, 40))), "#8 edu card: no badge-free clean copy at 40");
+// rang 06c: the badge is in the theme's colour (never gold), so «badge» = the corner differs from the badge-free copy
+const differs = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > 60;
+ok(find(4, 0) && find(4, 40) && differs(await corner(find(4, 0)), await corner(find(4, 40))), "edu card with keyword: no corner badge (06c: corner equals the clean copy)");
+ok(find(4, 40) && find(4, 40).meta.variant === "clean" && !gold(await corner(find(4, 40))), "#8 edu card: no badge-free clean copy at 40");
+const SL = JSON.parse(fs.readFileSync(pf + ".stills.json", "utf8")), six = SL.log.filter((l) => l.look === "06c");
+ok(SL.hits.length === 0 && six.every((l) => l.ok), "06c: a still failed its checks: " + JSON.stringify(SL.hits.map((h) => h.file)));
+ok(six.some((l) => l.kind === "law" && l.fmt === "post"), "06c: the edu-law card was not drawn by a 06c layout");
+ok(find(10, 0) && find(10, 40) && find(10, 40).meta.variant === "clean" && differs(await corner(find(10, 0)), await corner(find(10, 40))), "06c news post: badge file at 0 and badge-free copy at 40");
+ok(find(11, 0) && find(11, 20) && find(11, 20).meta.variant === "telegram", "06c news story: story at 0 and the 4:5 card at 20");
+const n6 = six.filter((l) => /Marina/.test(l.key || "") || (l.kind == null && l.layout && l.layout[0] === "F"));
+ok(n6.length === 4 && new Set(n6.map((l) => [l.layout, l.theme, l.ground].join())).size === 1, "06c: post, clean copy, story and its 4:5 card of ONE news share layout, theme and ground: " + JSON.stringify(n6.map((l) => [l.fmt, l.layout, l.theme, l.ground])));
+ok(n6.filter((l) => l.fmt === "story").length === 1, "06c: exactly one 9:16 story of the news");
 const c6 = got.filter((g) => g.item === 6 && g.position < 20).sort((a, b) => a.position - b.position);
 ok(c6.length === 10 && c6.every((g, k) => g.position === k), "carousel of 9 stories: expected 10 files at 0..9, got " + c6.map((g) => g.position));
 ok(c6.length && c6[c6.length - 1].bytes.equals(poster), "carousel without keyword: last slide is not the end poster");

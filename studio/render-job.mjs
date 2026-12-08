@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { digestHtml, postHtml } from "./digest-renderer.mjs";
 import { reelCoverCard } from "./reel-cover.mjs";
+import { makeStills } from "./rang06c/stills.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const payload = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -72,7 +73,34 @@ async function photoData(url) {
   photoCache.set(url, out);
   return out;
 }
-async function still(kind, card, file) {
+// rang 06c (8 Dec 2026): news, fact and education stills are drawn by the approved 06c layouts (studio/rang06c/) when
+// the item can fill one; the card of before («classic», the canvas renderers) stays as the fallback: an item without
+// its own photo, a kind 06c has no layout for (carousel-news, story-cover, reel cover, digest), or a 06c render whose
+// checks hit. Same files, same positions. payload.stills = "classic" (or STILLS_LOOK=classic) switches 06c off.
+const CLASSIC = payload.stills === "classic" || process.env.STILLS_LOOK === "classic";
+let S06 = null;
+const stillHits = [];
+if (!CLASSIC) {
+  try { S06 = await makeStills({ browser, day: payload.day, history: payload.history || [], items: payload.items, photoData }); }
+  catch (e) { console.error("✗ rang 06c could not start, every still is drawn classic:", e.message); }
+}
+/** draw one 06c still into `file`; false = draw the classic card (the reason is printed) */
+async function still06(s6, file) {
+  if (!S06 || !s6) return false;
+  try {
+    const r = s6.type === "edu" ? await S06.edu(s6.d, { ...s6.opts, file }) : await S06.news(s6.d, s6.fmt, { ...s6.opts, file });
+    if (!r) return false;
+    if (!r.checks.ok) {
+      stillHits.push({ file: path.basename(file), ...r.checks });
+      console.error(`✗ rang 06c checks hit on ${path.basename(file)} (${r.checks.layout} ${r.checks.theme}): ${S06.failText(r.checks)} — classic card drawn instead`);
+      return false;
+    }
+    for (const w of r.checks.warnings || []) console.warn(`! ${path.basename(file)}: ${w}`);
+    return true;
+  } catch (e) { console.error(`✗ rang 06c failed on ${path.basename(file)}: ${e.message} — classic card drawn instead`); return false; }
+}
+async function still(kind, card, file, s6 = null) {
+  if (await still06(s6, file)) return;
   if (card.photo) {
     const data = await photoData(card.photo);
     if (data) { card = { ...card, photo: data }; await page.evaluate((u) => window.DUBILOOK_POSTS.photo(u), data); }
@@ -186,9 +214,9 @@ const MAX_SLIDES = 10;
 // "clean" at CLEAN_BASE + its own position (0 → 40, carousel slide k → 40 + k; the end poster «… COMMENT IT» is not in
 // the clean set — commenting only works on Instagram; the reel video at 22). Instagram keeps the badge file; the site picks the clean set for the other platforms.
 const CLEAN_BASE = 40;
-async function cleanCopy(it, kind, card, file, position) {
+async function cleanCopy(it, kind, card, file, position, s6 = null) {
   if (!card.dm_keyword) return false;
-  await still(kind, { ...card, dm_keyword: null }, file);
+  await still(kind, { ...card, dm_keyword: null }, file, s6 && { ...s6, opts: { ...s6.opts, badge: false } });
   await upload(it.id, CLEAN_BASE + position, "image", file, { variant: "clean", of: position });
   return true;
 }
@@ -207,34 +235,47 @@ for (const it of payload.items) {
         const steps = (d.steps || []).slice(0, MAX_SLIDES - 2), of = steps.length + 2, kw = d.dm_keyword || null;
         if ((d.steps || []).length > steps.length) console.warn(`! checklist ${it.id}: ${d.steps.length} steps, ${steps.length} fit before the end poster`);
         const cover = { type: "list-cover", title: d.headline, red: d.red || [], subtitle: d.subtitle || "", of, dm_keyword: kw };
-        await still("edu", cover, f("0.jpg"));
+        // rang 06c: the whole carousel in one look. The 06c cover needs the item's own photo; without it, or when any
+        // 06c slide fails its checks, every slide is the classic light card.
+        const e6 = (o) => (six ? { type: "edu", d: { ...d, steps }, opts: { of, ...o } } : null);
+        let six = !!(S06 && d.photo);
+        if (six) {
+          const probe = [[f("0.jpg"), { slide: "cover", slideNo: 0 }], ...steps.map((s, k) => [f(`${k + 1}.jpg`), { slide: "step", step: k, slideNo: k + 1 }])];
+          for (const [file, o] of probe) if (!(await still06(e6(o), file))) { six = false; break; }
+          if (!six) console.warn(`! checklist ${it.id}: drawn classic (see the line above)`);
+        }
+        if (!six) await still("edu", cover, f("0.jpg"));
         await upload(it.id, 0, "image", f("0.jpg"));
-        const clean = await cleanCopy(it, "edu", cover, f("clean-0.jpg"), 0);
+        const clean = await cleanCopy(it, "edu", cover, f("clean-0.jpg"), 0, e6({ slide: "cover", slideNo: 0 }));
         for (const [k, s] of steps.entries()) {
           const card = { type: "list-item", n: k + 1, title: s.title, body: s.body, slide: { n: k + 2, of }, dm_keyword: kw };
-          await still("edu", card, f(`${k + 1}.jpg`));
+          if (!six) await still("edu", card, f(`${k + 1}.jpg`));
           await upload(it.id, k + 1, "image", f(`${k + 1}.jpg`));
-          await cleanCopy(it, "edu", card, f(`clean-${k + 1}.jpg`), k + 1);
+          await cleanCopy(it, "edu", card, f(`clean-${k + 1}.jpg`), k + 1, e6({ slide: "step", step: k, slideNo: k + 1 }));
         }
         await upload(it.id, of - 1, "image", END_POSTER, { end_poster: true });
 
       } else {
-        await still("edu", { ...d, type: d.kind }, f("0.jpg"));
+        // rang 06c: the one image of a law, term, myth or number card is the layout's inner slide (it needs no photo)
+        const e6 = { type: "edu", d, opts: { slide: "step" } };
+        await still("edu", { ...d, type: d.kind }, f("0.jpg"), e6);
         await upload(it.id, 0, "image", f("0.jpg"));
-        await cleanCopy(it, "edu", { ...d, type: d.kind }, f("clean-0.jpg"), 0);
+        await cleanCopy(it, "edu", { ...d, type: d.kind }, f("clean-0.jpg"), 0, e6);
       }
       done.push(it.id); console.log(`✓ item ${it.id} (${it.template})`);
       continue;
     }
+    // rang 06c for a news or fact card of this item (post 4:5 or story 9:16); the classic card is the fallback
+    const n6 = (fmt, opts = {}) => ({ type: "news", d, fmt, opts });
     // Arabic news cards (ar-renderer.js, RTL): 9:16 story (+ the 4:5 card for Telegram) or 4:5 feed post
     if (d.lang === "ar") {
       const card = { ...cardOf(d), type: "news" };
       if (it.format === "story") {
-        await still("ar-story", card, f("0.jpg")); await upload(it.id, 0, "image", f("0.jpg"));
-        await still("ar", card, f("tg.jpg")); await upload(it.id, 20, "image", f("tg.jpg"), { variant: "telegram" });
+        await still("ar-story", card, f("0.jpg"), n6("story")); await upload(it.id, 0, "image", f("0.jpg"));
+        await still("ar", card, f("tg.jpg"), n6("post", { badge: false })); await upload(it.id, 20, "image", f("tg.jpg"), { variant: "telegram" });
       } else if (it.format === "image") {
-        await still("ar", card, f("0.jpg")); await upload(it.id, 0, "image", f("0.jpg"));
-        await cleanCopy(it, "ar", card, f("clean-0.jpg"), 0);
+        await still("ar", card, f("0.jpg"), n6("post")); await upload(it.id, 0, "image", f("0.jpg"));
+        await cleanCopy(it, "ar", card, f("clean-0.jpg"), 0, n6("post"));
       } else throw new Error("Arabic " + it.format + " is not built yet");
       done.push(it.id); console.log(`✓ item ${it.id} (${it.template})`);
       continue;
@@ -243,17 +284,17 @@ for (const it of payload.items) {
       case "story":
         if (it.template === "story-cover") { await still("post-story", { type: "story-cover", title: d.title, hooks: d.hooks || [], label: d.label || "NEW POST", ...coverExtras(d) }, f("0.jpg")); }
         else {
-          await still("story", cardOf(d), f("0.jpg"));
+          await still("story", cardOf(d), f("0.jpg"), n6("story"));
           // a 9:16 story card is tiny in a Telegram feed — give the channel the 4:5 post card of the same news
-          await still("post", cardOf(d), f("tg.jpg"));
+          await still("post", cardOf(d), f("tg.jpg"), n6("post", { badge: false }));
         }
         await upload(it.id, 0, "image", f("0.jpg"));
         if (fs.existsSync(f("tg.jpg"))) await upload(it.id, 20, "image", f("tg.jpg"), { variant: "telegram" });
         break;
       case "image":
-        await still("post", { ...cardOf(d), ...photoOf(d) }, f("0.jpg"));
+        await still("post", { ...cardOf(d), ...photoOf(d) }, f("0.jpg"), n6("post"));
         await upload(it.id, 0, "image", f("0.jpg"));
-        await cleanCopy(it, "post", { ...cardOf(d), ...photoOf(d) }, f("clean-0.jpg"), 0);
+        await cleanCopy(it, "post", { ...cardOf(d), ...photoOf(d) }, f("clean-0.jpg"), 0, n6("post"));
         break;
       case "carousel": {
         const slides = (d.slides || []).slice(0, MAX_SLIDES - 2);
@@ -307,6 +348,13 @@ for (const it of payload.items) {
   } catch (e) {
     failed.push({ item: it.id, error: String(e.message || e).slice(0, 300) }); console.error(`✗ item ${it.id}: ${e.message}`);
   }
+}
+if (S06) {
+  const six = S06.log.filter((l) => l.look === "06c").length, cls = S06.log.filter((l) => l.look === "classic");
+  console.log(`rang 06c: ${six} stills · classic instead ${cls.length} · checks hit ${stillHits.length}`);
+  for (const c of cls) console.log(`  classic: ${c.why} · ${c.headline}`);
+  if (process.env.STILLS_LOG) fs.writeFileSync(process.env.STILLS_LOG, JSON.stringify({ day: S06.rotation.day, picks: S06.rotation.picks, log: S06.log, hits: stillHits }, null, 1));
+  await S06.close();
 }
 await browser.close(); server.close();
 const r = await fetch(completeUrl, { method: "POST", headers: { "X-IG-Secret": SECRET, "Content-Type": "application/json" }, body: JSON.stringify({ brand: payload.brand, items: done, failed }) });

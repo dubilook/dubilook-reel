@@ -1,0 +1,1161 @@
+{
+ "version": "rang-06c 2026-12-08",
+ "themes": [
+  "lab",
+  "duel",
+  "stats",
+  "platinumNoir",
+  "plumOrchid",
+  "midnightLagoon",
+  "poppy",
+  "statsAurora",
+  "statsUltra",
+  "dubaiSunset",
+  "neonNight",
+  "freshMorning"
+ ],
+ "removedThemes": [
+  "launchNight",
+  "limeGrape"
+ ],
+ "layouts": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "E1",
+  "E2",
+  "E3",
+  "E5",
+  "E6"
+ ],
+ "removedLayouts": [
+  "E4"
+ ],
+ "rules": [
+  {
+   "id": "B1",
+   "layout": "F3",
+   "blocked": "F3 never on a vivid GRADIENT ground",
+   "evidence": "R06-F3-05, 06 (Stats, vivid gradient)"
+  },
+  {
+   "id": "B2",
+   "layout": "F4",
+   "blocked": "F4 only on DARK grounds",
+   "evidence": "R06-F4-03, 04 (Dubai Sunset light), R06-F4-05, 06 (Duel vivid pink); kept: R06-F4-01, 02 (Platinum Noir dark)"
+  },
+  {
+   "id": "B3",
+   "layout": "F6",
+   "blocked": "F6 only with the condensed display face (Anton: lab, duel, stats)",
+   "evidence": "R06-F6-01, 02 (Stats Aurora dark), R06-F6-05, 06 (Fresh Morning vivid), R06-F6-07, 08 (Midnight Lagoon light, Arabic); kept: R06-F6-03, 04 (Lab, Anton)"
+  },
+  {
+   "id": "B4",
+   "layout": "E1",
+   "blocked": "E1 never with Fresh Morning",
+   "evidence": "R06-E1-17 to 20 (Fresh Morning light)"
+  },
+  {
+   "id": "B5",
+   "layout": "E2",
+   "blocked": "E2 never on a vivid GRADIENT ground",
+   "evidence": "R06-E2-05 to 08 (Dubai Sunset vivid gradient)"
+  },
+  {
+   "id": "B6",
+   "layout": "E3",
+   "blocked": "E3 never with Stats Aurora",
+   "evidence": "R06-E3-09 to 12 (Stats Aurora dark)"
+  },
+  {
+   "id": "B7",
+   "layout": "E5",
+   "blocked": "E5 only on DARK grounds",
+   "evidence": "R06-E5-09 to 12 (Dubai Sunset light), R06-E5-17 to 20 (Plum Orchid vivid), R06-E5-05 to 08 (Lime Grape light, theme removed); kept: Platinum Noir, Stats, Stats Aurora, all dark"
+  },
+  {
+   "id": "B8",
+   "layout": "E6",
+   "blocked": "E6 never on a SOLID vivid ground",
+   "evidence": "R06-E6-13 to 16 (Lab vivid orange); kept: Stats Aurora vivid gradient (R06-E6-05 to 08)"
+  }
+ ],
+ "allowedGroundEntries": {
+  "F1": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsUltra": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "F2": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsUltra": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "F3": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsUltra": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "F4": {
+   "lab": [
+    0,
+    3,
+    7
+   ],
+   "duel": [
+    0,
+    5
+   ],
+   "stats": [
+    0,
+    5
+   ],
+   "platinumNoir": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    5,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "poppy": [
+    2
+   ],
+   "statsAurora": [
+    0,
+    3,
+    5,
+    7
+   ],
+   "statsUltra": [
+    0,
+    4,
+    6
+   ],
+   "dubaiSunset": [
+    5
+   ],
+   "neonNight": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "freshMorning": []
+  },
+  "F5": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsUltra": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "F6": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [],
+   "plumOrchid": [],
+   "midnightLagoon": [],
+   "poppy": [],
+   "statsAurora": [],
+   "statsUltra": [],
+   "dubaiSunset": [],
+   "neonNight": [],
+   "freshMorning": []
+  },
+  "E1": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsUltra": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": []
+  },
+  "E2": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsUltra": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "E3": {
+   "lab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "statsAurora": [],
+   "statsUltra": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dubaiSunset": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "E5": {
+   "lab": [
+    0,
+    3,
+    7
+   ],
+   "duel": [
+    0,
+    5
+   ],
+   "stats": [
+    0,
+    5
+   ],
+   "platinumNoir": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    5,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "poppy": [
+    2
+   ],
+   "statsAurora": [
+    0,
+    3,
+    5,
+    7
+   ],
+   "statsUltra": [
+    0,
+    4,
+    6
+   ],
+   "dubaiSunset": [
+    5
+   ],
+   "neonNight": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "freshMorning": []
+  },
+  "E6": {
+   "lab": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7
+   ],
+   "duel": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ],
+   "stats": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "platinumNoir": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plumOrchid": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "midnightLagoon": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "poppy": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "statsAurora": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "statsUltra": [
+    0,
+    1,
+    2,
+    4,
+    6
+   ],
+   "dubaiSunset": [
+    0,
+    1,
+    4,
+    5,
+    7
+   ],
+   "neonNight": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "freshMorning": [
+    0,
+    2,
+    3,
+    6
+   ]
+  }
+ }
+}
