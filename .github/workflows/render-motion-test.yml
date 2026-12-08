@@ -1,4 +1,5 @@
 name: render-motion-test
+run-name: "motion test · ${{ inputs.item }} · ${{ inputs.branch }} · run ${{ github.run_number }}"
 # TEST ONLY (plan step 4, ENGINE-MOVE-PLAN part 7). Started by hand, never by the site.
 # Renders ONE test news from a test branch: the motion reel (Remotion, `motion/`) and its post and story (rang 06c).
 # Nothing is sent anywhere: no callback to the site, no Instagram secret. The files stay as an artifact of the run.
@@ -17,9 +18,11 @@ on:
         required: true
         type: choice
         default: motion-test
-        options: [motion-test, stills-test]
+        options: [motion-test]
+# One line per test news: GitHub keeps only ONE waiting run in a group, so with a single group a run that was still
+# waiting was dropped when the next one was started (8 Dec 2026, run 2). Different news now run side by side.
 concurrency:
-  group: render-motion-test
+  group: render-motion-test-${{ inputs.item }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -53,7 +56,9 @@ jobs:
           T0=$(date +%s)
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           cd studio && npm ci --silent || npm i --silent
-          npx playwright install --with-deps chromium >/dev/null
+          # the browser of the LOCKED playwright-core, not of the newest Playwright that `npx playwright` would fetch
+          node node_modules/playwright-core/cli.js install --with-deps chromium >/dev/null
+          node -e "console.log('playwright-core', require('playwright-core/package.json').version)"
           echo "::notice title=setup stills::$(( $(date +%s) - T0 )) s"
       - name: Install (motion)
         if: ${{ hashFiles('motion/package-lock.json') != '' }}
