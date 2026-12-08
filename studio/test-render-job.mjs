@@ -32,7 +32,8 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const cb = `http://127.0.0.1:${server.address().port}/ig/api/render-callback`;
 const news = { type: "news", category: "property", headline: "Ejari registration goes fully digital across Dubai", red: ["fully digital"],
   summary: "Dubai Land Department says 12,000 tenancy contracts were registered online.", source: "GULF NEWS", date: "2026-10-16" };
-const payload = { brand: "test", job: 1, callback: cb, day: "2026-10-16", items: [
+// [harakat 13] rang 06c is drawn only when the site asks for it: stills "06c" (the panel switch «New render method»)
+const payload = { brand: "test", job: 1, callback: cb, day: "2026-10-16", stills: "06c", items: [
   { id: 1, format: "image", template: "post-news", data: { ...news, dm_keyword: "Ejari" } },
   { id: 2, format: "image", template: "post-news", data: { ...news } },
   { id: 3, format: "carousel", template: "carousel-news", data: { cover_title: "This week", date: "2026-10-16", cover_hooks: ["a", "b", "c"], cta: "Send this to a colleague",
@@ -106,6 +107,15 @@ ok(find(11, 0) && find(11, 20) && find(11, 20).meta.variant === "telegram", "06c
 const n6 = six.filter((l) => /Marina/.test(l.key || "") || (l.kind == null && l.layout && l.layout[0] === "F"));
 ok(n6.length === 4 && new Set(n6.map((l) => [l.layout, l.theme, l.ground].join())).size === 1, "06c: post, clean copy, story and its 4:5 card of ONE news share layout, theme and ground: " + JSON.stringify(n6.map((l) => [l.fmt, l.layout, l.theme, l.ground])));
 ok(n6.filter((l) => l.fmt === "story").length === 1, "06c: exactly one 9:16 story of the news");
+// [harakat 13] what the site stores for the next days: the pick of a 06c still travels in the upload meta of each of its
+// files; a card drawn as before by design (no photo of its own, a carousel) carries neither a pick nor a fallback
+const st = (item, pos) => (find(item, pos) || { meta: {} }).meta.still;
+ok(st(10, 0) && st(10, 0).layout && st(10, 0).theme && Number.isInteger(st(10, 0).ground) && st(10, 0).day === "2026-10-16", "06c news post: no meta.still {layout, theme, ground, day}: " + JSON.stringify(find(10, 0) && find(10, 0).meta));
+ok(JSON.stringify(st(10, 0)) === JSON.stringify(st(10, 40)) && JSON.stringify(st(10, 0)) === JSON.stringify(st(11, 0)) && JSON.stringify(st(10, 0)) === JSON.stringify(st(11, 20)), "06c: post, clean copy, story and its 4:5 card carry the same meta.still");
+ok(find(10, 40).meta.variant === "clean" && find(10, 40).meta.of === 0 && find(11, 20).meta.variant === "telegram", "06c: meta.still does not replace the variant of a file");
+ok(st(4, 0) && st(4, 0).layout[0] === "E", "06c edu card: no meta.still with an E layout");
+ok(!st(1, 0) && !st(2, 0) && !st(3, 0) && !st(6, 1), "a card drawn as before carries a meta.still");
+ok(!got.some((g) => g.meta.fallback), "a fallback is reported although nothing failed: " + JSON.stringify(got.filter((g) => g.meta.fallback).map((g) => [g.item, g.position, g.meta.fallback])));
 const c6 = got.filter((g) => g.item === 6 && g.position < 20).sort((a, b) => a.position - b.position);
 ok(c6.length === 10 && c6.every((g, k) => g.position === k), "carousel of 9 stories: expected 10 files at 0..9, got " + c6.map((g) => g.position));
 ok(c6.length && c6[c6.length - 1].bytes.equals(poster), "carousel without keyword: last slide is not the end poster");
@@ -125,6 +135,28 @@ ok(c8.length === 4, "checklist of 2 steps: expected cover + 2 + poster = 4 files
 for (const g of c8.slice(0, -1)) ok(!gold(await corner(g)), `checklist WITHOUT keyword, slide ${g.position}: has a gold corner`);
 ok(c8.length && c8[c8.length - 1].bytes.equals(poster), "checklist without keyword: last slide is not the fixed end poster");
 await browser.close();
+// [harakat 13] the same payload WITHOUT the flag (the switch Off, every job of before): no 06c at all, and the cards
+// that were classic in the first run come out byte for byte the same
+const first = got.splice(0), firstComplete = complete; complete = null;
+const server2 = http.createServer(server.listeners("request")[0]);
+await new Promise((r) => server2.listen(0, "127.0.0.1", r));
+const cb2 = `http://127.0.0.1:${server2.address().port}/ig/api/render-callback`;
+const { stills: _flag, ...plain } = payload;
+const pf2 = pf.replace(/payload\.json$/, "payload-plain.json");
+fs.writeFileSync(pf2, JSON.stringify({ ...plain, callback: cb2 }).split(cb.replace(/ig\/api\/render-callback$/, "")).join(cb2.replace(/ig\/api\/render-callback$/, "")));
+const child2 = spawn(process.execPath, [path.join(ROOT, "studio/render-job.mjs"), pf2], { env: { ...process.env, IG_API_SECRET: "t", STILLS_LOG: pf2 + ".stills.json" }, stdio: ["ignore", "inherit", "inherit"] });
+const code2 = await new Promise((r) => child2.on("exit", r));
+server2.close();
+const second = got.splice(0);
+got.push(...first);
+ok(code2 === 0 && complete && complete.items.length === firstComplete.items.length, "switch Off: render-job exit " + code2);
+ok(!fs.existsSync(pf2 + ".stills.json"), "switch Off: the 06c renderer was started");
+ok(second.length === first.length, `switch Off: ${second.length} files, with 06c ${first.length}`);
+ok(!second.some((g) => g.meta.still || g.meta.fallback), "switch Off: a file carries meta.still or meta.fallback");
+const at = (list, item, pos) => list.find((g) => g.item === item && g.position === pos);
+// (a checklist is left out: with the 06c renderer open in the same browser its glyph edges differ by up to 3 of 255)
+for (const [item, pos] of [[1, 0], [1, 40], [2, 0], [3, 0], [3, 1], [6, 9]]) ok(at(second, item, pos) && at(first, item, pos) && at(second, item, pos).bytes.equals(at(first, item, pos).bytes), `switch Off: item ${item} file ${pos} differs from the same classic card of the first run`);
+for (const [item, pos] of [[10, 0], [11, 0], [4, 0]]) ok(at(second, item, pos) && !at(second, item, pos).bytes.equals(at(first, item, pos).bytes), `switch Off: item ${item} file ${pos} is still the 06c still`);
 // PART 6: the digest also uploads an image of its first page (the /today/{date} preview), never part of the post
 const p1 = find(5, 31);
 ok(p1 && p1.kind === "image" && p1.meta.variant === "digest-page1" && p1.bytes.length > 5000, "digest: no page-1 image at 31: " + JSON.stringify(p1 && p1.meta));

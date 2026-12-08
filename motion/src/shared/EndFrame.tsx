@@ -148,8 +148,12 @@ export const EndFrame: React.FC<EndFrameProps> = ({ theme, direction, line, line
       <div style={{ position: "absolute", left: W / 2 - 210, top: CY + 506, width: 420, height: 12, borderRadius: 6, overflow: "hidden" }}>
         <div style={{ width: `${bar * 100}%`, height: "100%", borderRadius: 6, background: gradCss(v2 ? [...hero, ...SET.filter((c) => !hero.includes(c)).slice(0, 2)] : hero, 90), backgroundSize: "420px 100%" }} />
       </div>
+      {/* [harakat 13] The English line used to rest 1 px inside the safe bottom (y 1500). While it eases in, its last
+          slow frames (52 to 55 of the ending, 4 to 10 px below its place) were then outside the safe area; the safe
+          audit looks at every 10th frame, so about 4 reels in 10 with ending A were refused (found on the real
+          delivery of 18 Nov 2026). 12 px higher, every frame of the ease is inside. */}
       {shown ? (
-        <div style={{ position: "absolute", left: SAFE, right: SAFE, top: CY + (rtl ? 560 : 580), textAlign: "center", direction: rtl ? "rtl" : "ltr", overflow: "hidden", paddingBottom: 30 }}>
+        <div style={{ position: "absolute", left: SAFE, right: SAFE, top: CY + (rtl ? 560 : 568), textAlign: "center", direction: rtl ? "rtl" : "ltr", overflow: "hidden", paddingBottom: 30 }}>
           <div
             style={{
               fontFamily: fonts.display,

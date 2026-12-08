@@ -1,0 +1,852 @@
+{
+ "_note": "TEST DAY for render-motion-test (harakat 13). The real delivery of 18 Nov 2026 as the site turns it into a render payload with the switch on «Everything» (29 items, about twice a usual day). No callback: it is rendered with RENDER_DRY_DIR, nothing is sent anywhere. The photos are those of the three test news of this folder (the image bank adds them on the live site).",
+ "brand": "test",
+ "job": 0,
+ "day": "2026-11-18",
+ "stills": "06c",
+ "history": [],
+ "items": [
+  {
+   "id": 344,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Emaar Development Board Backs 15 Dirham Buyout",
+    "red": [
+     "15 Dirham"
+    ],
+    "summary": "Standard Chartered's fairness opinion supports the 15 Dirham offer; shareholders must decide by December 10.",
+    "angle": "A rejection is unlikely since Emaar Properties already owns more than 80% of Emaar Development.",
+    "details": "Emaar Development's board backed a voluntary cash offer of 15 Dirham per share from parent company Emaar Properties. The recommendation follows a fairness opinion issued on November 16 by Standard Chartered Bank. Emaar Properties and Emirates Property Holdings together already own 80.1613% of Emaar Development, leaving approximately 793.55 million shares, worth approximately 11.9 Billion Dirham, still to buy. Shareholders have until 3pm UAE time on December 10, 2026 to accept, unless the deadline is extended.",
+    "source": "GULF NEWS",
+    "date": "2026-11-17",
+    "url": "https://gulfnews.com/business/property/emaar-development-board-backs-dh15-a-share-buyout-offer-from-emaar-properties-1.500751011",
+    "image_query": "stock exchange trading screen",
+    "image_queries": [
+     "financial trading floor",
+     "stock market chart",
+     "screen office tower"
+    ],
+    "photo_pick": 387,
+    "alt_source": "Emaar Development board recommends 15 Dirham per share buyout offer from Emaar Properties, backed by a Standard Chartered fairness opinion."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 345,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Dubai Office Vacancy Falls To Just 5.9%",
+    "red": [
+     "Just 5.9%"
+    ],
+    "summary": "Abu Dhabi's office vacancy is even tighter at just 1.1%, JLL's Q3 2026 report finds, as landlords keep pricing power.",
+    "angle": "Tight supply gives landlords room to hold firm on asking rents into the fourth quarter.",
+    "details": "JLL's Q3 2026 UAE Office & Retail report puts citywide office vacancy at just 5.9% in Dubai and just 1.1% in Abu Dhabi. New office leasing contracts fell 35.6% from the previous quarter even as rental registrations edged up 0.4% year on year, and renewals rose 21%. Retail vacancy eased to approximately 4.4% in Dubai and about 8.9% in Abu Dhabi. Around 956,000 Square Feet of new Dubai office space and about 74,850 Square Metres in Abu Dhabi are expected by year-end.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-office-market-landlords-supply",
+    "image_query": "modern office building exterior",
+    "image_queries": [
+     "business bay office",
+     "towers office building",
+     "lobby corporate office"
+    ],
+    "photo_pick": 392,
+    "also_post": true,
+    "alt_source": "JLL's Q3 2026 report shows Dubai office vacancy at just 5.9% and Abu Dhabi at just 1.1%, with landlords retaining pricing power amid tight supply."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 346,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Off-Plan Still 65% Of Sales As Dubai Market Cools",
+    "red": [
+     "Still 65% Of Sales"
+    ],
+    "summary": "Off-plan apartments made up 65% of October's deals even as median off-plan prices fell 13.4% year on year.",
+    "angle": "Buyers are finding lower off-plan entry prices while resale values keep climbing slightly.",
+    "details": "Off-plan apartments still accounted for 65% of October's apartment, villa and commercial sales by volume, even as the market cooled. The median off-plan apartment sold for 1,107,999 Dirham in October, down 13.4% from a year earlier, while resale apartment prices rose 1.3% to 1,231,180 Dirham. Off-plan apartment sales fell 51.5% year on year to 5,775 transactions, and total off-plan value dropped to 8.71 Billion Dirham. Dubai South remained the busiest area for off-plan deals, with 666 sales.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-property-off-plan-apartments-now-cheaper-than-ready-homes-as-buyers-find-lower-entry-prices",
+    "image_query": "construction site cranes",
+    "image_queries": [
+     "off-plan apartment building",
+     "studio apartment interior",
+     "residential towers under"
+    ],
+    "photo_pick": 0,
+    "also_post": true,
+    "alt_source": "Off-plan apartments made up 65% of Dubai's October sales even as median off-plan prices fell 13.4% year on year to 1,107,999 Dirham, while resale prices rose 1.3%."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 347,
+   "format": "image",
+   "template": "post-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Dubai Office Vacancy Falls To Just 5.9%",
+    "red": [
+     "Just 5.9%"
+    ],
+    "summary": "Abu Dhabi's office vacancy is even tighter at just 1.1%, JLL's Q3 2026 report finds, as landlords keep pricing power.",
+    "angle": "Tight supply gives landlords room to hold firm on asking rents into the fourth quarter.",
+    "details": "JLL's Q3 2026 UAE Office & Retail report puts citywide office vacancy at just 5.9% in Dubai and just 1.1% in Abu Dhabi. New office leasing contracts fell 35.6% from the previous quarter even as rental registrations edged up 0.4% year on year, and renewals rose 21%. Retail vacancy eased to approximately 4.4% in Dubai and about 8.9% in Abu Dhabi. Around 956,000 Square Feet of new Dubai office space and about 74,850 Square Metres in Abu Dhabi are expected by year-end.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-office-market-landlords-supply",
+    "image_query": "modern office building exterior",
+    "image_queries": [
+     "business bay office",
+     "towers office building",
+     "lobby corporate office"
+    ],
+    "photo_pick": 392,
+    "dm_keyword": "Lease",
+    "photo": "https://images.unsplash.com/photo-1585110587043-36d457f3e803?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8OHx8Y29uc3RydWN0aW9uJTIwc2l0ZSUyMGhlYXZ5JTIwbWFjaGluZXJ5fGVufDF8fHx8MTc5Mjk4NTUxMnww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_reason": "no photo found (modern office building exterior / business bay office / towers office building / lobby corporate office / apartment keys / rental agreement document / apartment building entrance / modern office building / building exterior / modern office / JBR beach Dubai / Dubai skyline / Dubai Marina)",
+    "alt_source": "JLL's Q3 2026 report shows Dubai office vacancy at just 5.9% and Abu Dhabi at just 1.1%, with landlords retaining pricing power amid tight supply.",
+    "photo_credit": "Photo: Troy Mortier / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 348,
+   "format": "image",
+   "template": "edu-law",
+   "data": {
+    "kind": "law",
+    "headline": "Abu Dhabi Gives Every Owners' Committee One Rulebook",
+    "red": [
+     "One Rulebook"
+    ],
+    "date": "2026-11-18",
+    "url": "https://www.dmt.gov.ae/en/Media-Centre/News/DMT-Issues-Regulatory-Decisions-to-Enhance-Transparency-and-Governance-in-Real-Estate-Sector",
+    "body": "Abu Dhabi replaced each building's own internal rules with a single standardised bylaw setting out how an Owners' Committee is formed, its powers, and how it works with developers and management companies.",
+    "ref": "Decision No. 26 of 2025 under Law No. 3 of 2015 (as amended by Law 2 of 2025)",
+    "source": "ABU DHABI DMT",
+    "dm_keyword": "Bylaw",
+    "alt_source": "Abu Dhabi's Decision No. 26 of 2025 gives every Owners' Committee one standardised bylaw under Law No. 3 of 2015, covering how committees form, their powers, and ties to developers and managers."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 349,
+   "format": "image",
+   "template": "post-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "مجلس إدارة إعمار للتطوير يدعم عرض شراء بسعر 15 درهم للسهم",
+    "red": [
+     "15 درهم"
+    ],
+    "summary": "تدعم إعمار العقارية الاستحواذ على الأسهم المتبقية في إعمار للتطوير بسعر 15 درهم للسهم، بتكلفة تقارب 11.9 مليار درهم، والمهلة تنتهي في 10 ديسمبر.",
+    "source": "GULF NEWS",
+    "date": "2026-11-17",
+    "url": "https://gulfnews.com/business/property/emaar-development-board-backs-dh15-a-share-buyout-offer-from-emaar-properties-1.500751011",
+    "dm_keyword": "Stock",
+    "photo": "https://images.unsplash.com/photo-1597399069243-e782acdca4d6?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8MTR8fGNvbnN0cnVjdGlvbiUyMHNpdGUlMjBoZWF2eSUyMG1hY2hpbmVyeXxlbnwxfHx8fDE3OTI5ODU1MTJ8MA&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_credit": "Photo: Troy Mortier / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 350,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Dubai Tenant Avoids Eviction In 1.2 Million Dirham Deal",
+    "red": [
+     "1.2 Million Dirham"
+    ],
+    "summary": "The landlord agreed to a two-year lease renewal with rent paid in 12 instalments of 100,000 Dirham each.",
+    "angle": "Mediation let the tenant keep operating while protecting the landlord's right to receive rent on schedule.",
+    "details": "Dubai's Rental Disputes Center helped a commercial tenant and landlord settle a dispute over unpaid rent before it reached enforcement. The landlord agreed to renew the lease for two years while keeping the total rental value at 1.2 Million Dirham, payable in 12 instalments of 100,000 Dirham every two months. The tenant also agreed to pay half of the case fees, totalling 27,640 Dirham. The settlement relies on Article 10 of Decree No. 26 of 2013, and enforcement resumes if a cheque bounces or a term is breached.",
+    "source": "GULF NEWS",
+    "date": "2026-11-17",
+    "url": "https://gulfnews.com/business/property/how-dubai-tenant-avoids-eviction-in-dh12m-rent-deal-1.500750320",
+    "image_query": "rental agreement document",
+    "image_queries": [
+     "apartment keys lease",
+     "signing desk commercial",
+     "storefront dubai"
+    ],
+    "photo_pick": 264,
+    "alt_source": "Dubai's Rental Disputes Center mediated a 1.2 Million Dirham, two-year lease renewal with 12 instalments of 100,000 Dirham each, letting the tenant avoid eviction."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 351,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Al Maktoum Airport Needs At Least A Year",
+    "red": [
+     "At Least A Year"
+    ],
+    "summary": "Dubai Airports' CEO says the first phase opens in 2032 with 150 Million Passengers capacity a year.",
+    "angle": "",
+    "details": "Dubai Airports CEO Paul Griffiths says Al Maktoum Airport needs at least a year of testing before the first passengers arrive, with its first phase due to open in 2032. More than 100,000 workers are on site, and the completed first phase will handle 150 Million Passengers a year, scaling eventually to 260 Million Passengers and 12 Million Tonnes of cargo. Dubai Airports has awarded 13 Billion Dirham in contracts this year, with another 55 Billion Dirham due by the end of 2026.",
+    "source": "THE NATIONAL",
+    "date": "2026-11-17",
+    "url": "https://www.thenationalnews.com/business/aviation/2026/11/17/al-maktoum-airport-to-undergo-a-year-of-testing-before-first-passengers-arrive/",
+    "image_query": "airport construction terminal",
+    "image_queries": [
+     "airport runway construction",
+     "aviation control tower",
+     "new airport terminal"
+    ],
+    "alt_source": "Al Maktoum Airport's first phase opens in 2032, needing at least a year of testing; Dubai Airports has awarded 13 Billion Dirham in contracts this year and more than 100,000 workers are on site."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 352,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "uae",
+    "headline": "Abu Dhabi Boat Show Draws Record 1,210 Exhibitors",
+    "red": [
+     "Record 1,210 Exhibitors"
+    ],
+    "summary": "Exhibitor numbers are up 13% from 2025, with UAE participation climbing 31% to 435 companies.",
+    "angle": "",
+    "details": "",
+    "source": "GULF NEWS",
+    "date": "2026-11-16",
+    "url": "https://gulfnews.com/uae/abu-dhabi/abu-dhabi-international-boat-show-2026-set-to-break-records-with-global-debuts-and-expanded-features-1.500749370",
+    "image_query": "marina yachts boat show",
+    "image_queries": [
+     "luxury yacht marina",
+     "boat exhibition hall",
+     "sailing boats dock"
+    ],
+    "alt_from_card": true
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 353,
+   "format": "image",
+   "template": "post-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Off-Plan Still 65% Of Sales As Dubai Market Cools",
+    "red": [
+     "Still 65% Of Sales"
+    ],
+    "summary": "Off-plan apartments made up 65% of October's deals even as median off-plan prices fell 13.4% year on year.",
+    "angle": "Buyers are finding lower off-plan entry prices while resale values keep climbing slightly.",
+    "details": "Off-plan apartments still accounted for 65% of October's apartment, villa and commercial sales by volume, even as the market cooled. The median off-plan apartment sold for 1,107,999 Dirham in October, down 13.4% from a year earlier, while resale apartment prices rose 1.3% to 1,231,180 Dirham. Off-plan apartment sales fell 51.5% year on year to 5,775 transactions, and total off-plan value dropped to 8.71 Billion Dirham. Dubai South remained the busiest area for off-plan deals, with 666 sales.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-property-off-plan-apartments-now-cheaper-than-ready-homes-as-buyers-find-lower-entry-prices",
+    "image_query": "construction site cranes",
+    "image_queries": [
+     "off-plan apartment building",
+     "studio apartment interior",
+     "residential towers under"
+    ],
+    "photo_pick": 0,
+    "dm_keyword": "Plans",
+    "photo": "https://images.unsplash.com/photo-1785910723802-99967d4fa265?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8MTd8fGx1eHVyeSUyMHZpbGxhJTIwcG9vbHNpZGUlMjBuaWdodHxlbnwxfHx8fDE3OTI5ODU1MDF8MA&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_reason": "Routine A looked at the photos and none fits the news",
+    "alt_source": "Off-plan apartments made up 65% of Dubai's October sales even as median off-plan prices fell 13.4% year on year to 1,107,999 Dirham, while resale prices rose 1.3%.",
+    "photo_credit": "Photo: Zion C / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 354,
+   "format": "reel",
+   "template": "reel-motion",
+   "data": {
+    "news_index": 1,
+    "kicker": "OFFICE MARKET",
+    "hook": "Dubai Office Vacancy Falls To Just 5.9%",
+    "hookGold": "Just 5.9%",
+    "sub": "Abu Dhabi's office vacancy is even tighter at 1.1%, JLL's Q3 2026 report finds.",
+    "statLabelShort": "OFFICE VACANCY Q3 26",
+    "chart": {
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Abu Dhabi",
+       "value": 1.1,
+       "color": "gold"
+      },
+      {
+       "label": "Dubai",
+       "value": 5.9,
+       "color": "blue"
+      }
+     ]
+    },
+    "statValue": null,
+    "statUnit": null,
+    "statLabel": null,
+    "detail": "Landlords keep the upper hand as office vacancy stays near record lows across the UAE this quarter.",
+    "takeaway": "Tight supply plus low vacancy means little room to negotiate on new office leases right now.",
+    "question": "Is your office rent about to rise as space runs out?",
+    "icons": {
+     "stat": "building-office",
+     "detail": "real-estate-deal-shake-building",
+     "takeaway": "information-circle"
+    },
+    "image_query": "business bay offices aerial",
+    "image_queries": [
+     "office desk cityscape",
+     "modern office window view",
+     "glass office tower"
+    ],
+    "photo_pick": 117,
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-office-market-landlords-supply",
+    "trial": true,
+    "dm_keyword": "Lease",
+    "photo": "https://images.unsplash.com/photo-1585110587043-36d457f3e803?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8OHx8Y29uc3RydWN0aW9uJTIwc2l0ZSUyMGhlYXZ5JTIwbWFjaGluZXJ5fGVufDF8fHx8MTc5Mjk4NTUxMnww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_reason": "no photo found (business bay offices aerial / office desk cityscape / modern office window view / glass office tower / modern office building / empty office interior / office tower glass / offices aerial / business bay / Dubai skyline / Dubai Marina / Downtown Dubai)",
+    "alt_source": "JLL's Q3 2026 report shows Dubai office vacancy at just 5.9% and Abu Dhabi at just 1.1%, with landlords retaining pricing power amid tight supply.",
+    "category": "property",
+    "photo_credit": "Photo: Troy Mortier / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 355,
+   "format": "carousel",
+   "template": "edu-checklist",
+   "data": {
+    "kind": "checklist",
+    "headline": "Steps To Get A Dubai Property Valuation Certificate",
+    "red": [
+     "Valuation Certificate"
+    ],
+    "date": "2026-11-18",
+    "url": "https://dubailand.gov.ae/en/eservices/request-for-a-property-valuation",
+    "subtitle": "Two channels, and how fast each one really is",
+    "steps": [
+     {
+      "title": "Log in",
+      "body": "Log in to the DLD service and select the property valuation request."
+     },
+     {
+      "title": "Submit details",
+      "body": "Fill in the property data and attach the required documents."
+     },
+     {
+      "title": "Pay the fee",
+      "body": "Pay the service fee, if applicable, for that property type."
+     },
+     {
+      "title": "Wait for review",
+      "body": "A specialised DLD employee reviews and approves the request."
+     },
+     {
+      "title": "Get the approval email",
+      "body": "You receive an email once the request is approved."
+     },
+     {
+      "title": "Receive the certificate",
+      "body": "Residential units and attached villas get the certificate instantly; other property types take 7 working days."
+     }
+    ],
+    "cta": "Send this to anyone who needs a valuation fast",
+    "source": "DUBAI LAND DEPARTMENT",
+    "dm_keyword": "Values",
+    "alt_source": "Six steps to get a Dubai Land Department property valuation certificate online: residential units and attached villas get it instantly, other property types in 7 working days.",
+    "photo": "https://images.unsplash.com/photo-1785910723802-99967d4fa265?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8MTd8fGx1eHVyeSUyMHZpbGxhJTIwcG9vbHNpZGUlMjBuaWdodHxlbnwxfHx8fDE3OTI5ODU1MDF8MA&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_credit": "Photo: Zion C / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 356,
+   "format": "image",
+   "template": "post-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "خلو المكاتب في دبي يتراجع إلى 5.9% فقط",
+    "red": [
+     "5.9%"
+    ],
+    "summary": "يكشف تقرير JLL للربع الثالث 2026 أن معدل الشواغر المكتبية في أبوظبي أكثر تشددًا عند 1.1%، بينما يحتفظ الملاك بالسيطرة على الأسعار.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-office-market-landlords-supply",
+    "dm_keyword": "Lease",
+    "photo": "https://images.unsplash.com/photo-1585110587043-36d457f3e803?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8OHx8Y29uc3RydWN0aW9uJTIwc2l0ZSUyMGhlYXZ5JTIwbWFjaGluZXJ5fGVufDF8fHx8MTc5Mjk4NTUxMnww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_credit": "Photo: Troy Mortier / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 357,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "uae",
+    "headline": "Abu Dhabi's New Parks Equal 19 Football Fields",
+    "red": [
+     "19 Football Fields"
+    ],
+    "summary": "The parks span more than 135,000 Square Metres, equal to 19 FIFA-certified football fields.",
+    "angle": "",
+    "details": "Abu Dhabi's Department of Municipalities and Transport opened 12 new parks in Al Riyadh City and Shakhbout City, delivered with a budget of more than 150 Million Dirham. Together they span more than 135,000 Square Metres, equal to 19 FIFA-certified football fields. More than 3,129 native trees were planted across 87,200 Square Metres of green space. The parks include padel courts, cycling tracks, fitness stations and children's play areas.",
+    "source": "GULF NEWS",
+    "date": "2026-11-16",
+    "url": "https://gulfnews.com/uae/abu-dhabi-opens-12-new-parks-worth-over-dh150-million-heres-where-1.500749371",
+    "image_query": "community park with palm trees",
+    "image_queries": [
+     "public park cycling",
+     "track family park",
+     "play area padel"
+    ],
+    "alt_source": "Abu Dhabi's DMT opened 12 new parks in Al Riyadh City and Shakhbout City, worth more than 150 Million Dirham and spanning more than 135,000 Square Metres."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 358,
+   "format": "story",
+   "template": "story-news",
+   "data": {
+    "type": "news",
+    "category": "property",
+    "headline": "Marsa Al Arab Flat Rents For 9 Million Dirham",
+    "red": [
+     "9 Million Dirham"
+    ],
+    "summary": "The two-year lease covers approximately 5,500 Square Feet, including a private pool and outdoor area.",
+    "angle": "",
+    "details": "A luxury apartment at Jumeirah's Marsa Al Arab has been leased for 9 Million Dirham on a two-year term. The property spans approximately 5,500 Square Feet, with around 3,500 Square Feet of interior space and a 2,000 Square Foot private outdoor area with its own swimming pool. Knight Frank says the deal underscores sustained demand for ultra-luxury residences in Dubai's exclusive waterfront locations.",
+    "source": "GULF TODAY",
+    "date": "2026-11-17",
+    "url": "https://www.gulftoday.ae/news/2026/11/17/luxury-apartment-in-dubai-rented-for-dhs9-million",
+    "image_query": "luxury apartment balcony sea view",
+    "image_queries": [
+     "penthouse private pool",
+     "terrace waterfront apartment",
+     "building upscale apartment"
+    ],
+    "alt_source": "A luxury Marsa Al Arab apartment in Dubai has been rented for 9 Million Dirham on a two-year lease, spanning approximately 5,500 Square Feet with a private pool."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 359,
+   "format": "story",
+   "template": "story-fact",
+   "data": {
+    "type": "fact",
+    "category": "property",
+    "headline": "Abu Dhabi Sets Refund Rules For Cancelled Off-Plan Units",
+    "red": [
+     "Cancelled Off-Plan Units"
+    ],
+    "summary": "A new Abu Dhabi decision sets how developers compensate buyers when an off-plan unit is cancelled and resold.",
+    "angle": "",
+    "details": "",
+    "source": "ABU DHABI DMT",
+    "date": "2026-11-18",
+    "url": "https://www.dmt.gov.ae/en/Media-Centre/News/DMT-Issues-Regulatory-Decisions-to-Enhance-Transparency-and-Governance-in-Real-Estate-Sector",
+    "alt_source": "Abu Dhabi's Department of Municipalities and Transport sets refund and compensation rules for cancelled off-plan property units."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 360,
+   "format": "story",
+   "template": "story-fact",
+   "data": {
+    "type": "fact",
+    "category": "property",
+    "headline": "Dubai Rent Appeals Need A 100,000 Dirham Claim",
+    "red": [
+     "100,000 Dirham"
+    ],
+    "summary": "Dubai lets you appeal a Rental Disputes Center ruling in 15 days only if the claim tops 100,000 Dirham.",
+    "angle": "",
+    "details": "",
+    "source": "DUBAI LAND DEPARTMENT",
+    "date": "2026-11-18",
+    "url": "https://dubailand.gov.ae/en/frequently-asked-questions/",
+    "alt_source": "Dubai Rental Disputes Center final judgments can be appealed within 15 days only if the claimed amount exceeds 100,000 Dirham; eviction rulings can always be challenged."
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 361,
+   "format": "reel",
+   "template": "reel-motion",
+   "data": {
+    "news_index": 0,
+    "kicker": "BUYOUT",
+    "hook": "15 Dirham A Share: Emaar's Buyout Offer",
+    "hookGold": "Buyout Offer",
+    "sub": "Standard Chartered calls the price fair as Emaar Properties moves to fully own its unit.",
+    "statLabelShort": "EMAAR BUYOUT OFFER",
+    "statValue": 11.9,
+    "statUnit": "Billion Dirham",
+    "statLabel": "Cost to buy remaining shares",
+    "takeaway": "A rejection is unlikely: the offeror already controls more than 80% of the company's shares.",
+    "question": "Is 15 Dirham a fair price for Emaar Development shares?",
+    "icons": {
+     "stat": "building-office",
+     "detail": "document-certificate",
+     "takeaway": "information-circle"
+    },
+    "image_query": "Dubai financial district skyline",
+    "image_queries": [
+     "DIFC skyline night",
+     "downtown dubai towers",
+     "corporate skyscraper"
+    ],
+    "photo_pick": 0,
+    "detail": "Emaar Development's board backed a voluntary cash offer of 15 Dirham per share from parent company Emaar Properties.",
+    "source": "GULF NEWS",
+    "date": "2026-11-17",
+    "url": "https://gulfnews.com/business/property/emaar-development-board-backs-dh15-a-share-buyout-offer-from-emaar-properties-1.500751011",
+    "trial": false,
+    "dm_keyword": "Stock",
+    "photo": "https://images.unsplash.com/photo-1597399069243-e782acdca4d6?ixid=M3wxMTExODU2fDB8MXxzZWFyY2h8MTR8fGNvbnN0cnVjdGlvbiUyMHNpdGUlMjBoZWF2eSUyMG1hY2hpbmVyeXxlbnwxfHx8fDE3OTI5ODU1MTJ8MA&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=max",
+    "photo_reason": "Routine A looked at the photos and none fits the news",
+    "alt_source": "Emaar Development board recommends 15 Dirham per share buyout offer from Emaar Properties, backed by a Standard Chartered fairness opinion.",
+    "category": "property",
+    "photo_credit": "Photo: Troy Mortier / Unsplash"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 362,
+   "format": "story",
+   "template": "story-cover",
+   "data": {
+    "title": "15 Dirham A Share: Emaar's Buyout Offer",
+    "hooks": [],
+    "stat": 11.9,
+    "statLabel": "EMAAR BUYOUT OFFER",
+    "sub": "Standard Chartered calls the price fair as Emaar Properties moves to fully own its unit.",
+    "label": "NEW REEL",
+    "parent_id": 361
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 363,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "مجلس إدارة إعمار للتطوير يدعم عرض شراء بسعر 15 درهم للسهم",
+    "red": [
+     "15 درهم"
+    ],
+    "summary": "تدعم إعمار العقارية الاستحواذ على الأسهم المتبقية في إعمار للتطوير بسعر 15 درهم للسهم، بتكلفة تقارب 11.9 مليار درهم، والمهلة تنتهي في 10 ديسمبر.",
+    "source": "GULF NEWS",
+    "date": "2026-11-17",
+    "url": "https://gulfnews.com/business/property/emaar-development-board-backs-dh15-a-share-buyout-offer-from-emaar-properties-1.500751011",
+    "also_post": true
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 364,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "خلو المكاتب في دبي يتراجع إلى 5.9% فقط",
+    "red": [
+     "5.9%"
+    ],
+    "summary": "يكشف تقرير JLL للربع الثالث 2026 أن معدل الشواغر المكتبية في أبوظبي أكثر تشددًا عند 1.1%، بينما يحتفظ الملاك بالسيطرة على الأسعار.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-office-market-landlords-supply",
+    "also_post": true
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 365,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "البيع على الخارطة لا يزال 65% من مبيعات دبي رغم التباطؤ",
+    "red": [
+     "65%"
+    ],
+    "summary": "شكلت وحدات البيع على الخارطة 65% من صفقات أكتوبر بالحجم، حتى مع تراجع متوسط سعرها 13.4% على أساس سنوي.",
+    "source": "ARABIAN BUSINESS",
+    "date": "2026-11-17",
+    "url": "https://www.arabianbusiness.com/real-estate/dubai-property-off-plan-apartments-now-cheaper-than-ready-homes-as-buyers-find-lower-entry-prices"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 366,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "دبي تسوي نزاع إيجار تجاري بقيمة 1.2 مليون درهم",
+    "red": [
+     "1.2 مليون درهم"
+    ],
+    "summary": "وافق المالك على تجديد عقد الإيجار لعامين بقيمة إجمالية 1.2 مليون درهم، يسددها المستأجر على 12 دفعة بقيمة 100,000 درهم لكل منها.",
+    "source": "GULF NEWS",
+    "date": "2026-11-17",
+    "url": "https://gulfnews.com/business/property/how-dubai-tenant-avoids-eviction-in-dh12m-rent-deal-1.500750320"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 367,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "مطار آل مكتوم يحتاج على الأقل عاما من التجارب",
+    "red": [
+     "على الأقل عاما"
+    ],
+    "summary": "يقول الرئيس التنفيذي لمطارات دبي إن المرحلة الأولى من مطار آل مكتوم تفتح في 2032 بسعة 150 مليون راكب.",
+    "source": "THE NATIONAL",
+    "date": "2026-11-17",
+    "url": "https://www.thenationalnews.com/business/aviation/2026/11/17/al-maktoum-airport-to-undergo-a-year-of-testing-before-first-passengers-arrive/"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 368,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "uae",
+    "headline": "معرض أبوظبي للقوارب يستقبل 1,210 عارض في نسخة قياسية",
+    "red": [
+     "1,210 عارض"
+    ],
+    "summary": "ترتفع أعداد العارضين 13% عن 2025، بينما يقفز حضور الشركات الإماراتية 31% إلى 435 شركة.",
+    "source": "GULF NEWS",
+    "date": "2026-11-16",
+    "url": "https://gulfnews.com/uae/abu-dhabi/abu-dhabi-international-boat-show-2026-set-to-break-records-with-global-debuts-and-expanded-features-1.500749370"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 369,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "uae",
+    "headline": "أبوظبي تفتح 12 حديقة جديدة بتكلفة تتجاوز 150 مليون درهم",
+    "red": [
+     "150 مليون درهم"
+    ],
+    "summary": "تمتد الحدائق الجديدة على مساحة تتجاوز 135,000 متر مربع، ما يعادل 19 ملعب كرة قدم بمعايير الفيفا، في مدينتي الرياض وشخبوط.",
+    "source": "GULF NEWS",
+    "date": "2026-11-16",
+    "url": "https://gulfnews.com/uae/abu-dhabi-opens-12-new-parks-worth-over-dh150-million-heres-where-1.500749371"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 370,
+   "format": "story",
+   "template": "story-news-ar",
+   "data": {
+    "lang": "ar",
+    "type": "news",
+    "category": "property",
+    "headline": "شقة فاخرة في مرسى العرب تؤجر بـ9 ملايين درهم",
+    "red": [
+     "9 ملايين درهم"
+    ],
+    "summary": "تبلغ مساحة العقار نحو 5,500 قدم مربع، ويشمل عقد الإيجار لمدة عامين مسبحا خاصا ومساحة خارجية.",
+    "source": "GULF TODAY",
+    "date": "2026-11-17",
+    "url": "https://www.gulftoday.ae/news/2026/11/17/luxury-apartment-in-dubai-rented-for-dhs9-million"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 371,
+   "format": "carousel",
+   "template": "carousel-news",
+   "data": {
+    "cover_title": "UAE Property Today",
+    "cover_hooks": [
+     "Emaar's 15 Dirham Buyout Bid",
+     "Off-Plan Still 65% Of Sales",
+     "Dubai Office Vacancy Just 5.9%"
+    ],
+    "cta": "Send this to a colleague who needs it",
+    "date": "2026-11-18",
+    "image_query": "stock exchange trading floor",
+    "image_queries": [
+     "dubai financial district night",
+     "corporate tower reflection",
+     "business district skyline"
+    ],
+    "photo_pick": 0,
+    "slides": [
+     {
+      "type": "news",
+      "category": "property",
+      "headline": "Emaar Development Board Backs 15 Dirham Buyout",
+      "red": [
+       "15 Dirham"
+      ],
+      "summary": "Standard Chartered's fairness opinion supports the 15 Dirham offer; shareholders must decide by December 10.",
+      "angle": "A rejection is unlikely since Emaar Properties already owns more than 80% of Emaar Development.",
+      "details": "Emaar Development's board backed a voluntary cash offer of 15 Dirham per share from parent company Emaar Properties. The recommendation follows a fairness opinion issued on November 16 by Standard Chartered Bank. Emaar Properties and Emirates Property Holdings together already own 80.1613% of Emaar Development, leaving approximately 793.55 million shares, worth approximately 11.9 Billion Dirham, still to buy. Shareholders have until 3pm UAE time on December 10, 2026 to accept, unless the deadline is extended.",
+      "source": "GULF NEWS",
+      "date": "2026-11-17",
+      "url": "https://gulfnews.com/business/property/emaar-development-board-backs-dh15-a-share-buyout-offer-from-emaar-properties-1.500751011",
+      "image_query": "stock exchange trading screen",
+      "image_queries": [
+       "financial trading floor",
+       "stock market chart",
+       "screen office tower"
+      ],
+      "photo_pick": 387,
+      "dm_keyword": "Stock"
+     },
+     {
+      "type": "news",
+      "category": "property",
+      "headline": "Dubai Office Vacancy Falls To Just 5.9%",
+      "red": [
+       "Just 5.9%"
+      ],
+      "summary": "Abu Dhabi's office vacancy is even tighter at just 1.1%, JLL's Q3 2026 report finds, as landlords keep pricing power.",
+      "angle": "Tight supply gives landlords room to hold firm on asking rents into the fourth quarter.",
+      "details": "JLL's Q3 2026 UAE Office & Retail report puts citywide office vacancy at just 5.9% in Dubai and just 1.1% in Abu Dhabi. New office leasing contracts fell 35.6% from the previous quarter even as rental registrations edged up 0.4% year on year, and renewals rose 21%. Retail vacancy eased to approximately 4.4% in Dubai and about 8.9% in Abu Dhabi. Around 956,000 Square Feet of new Dubai office space and about 74,850 Square Metres in Abu Dhabi are expected by year-end.",
+      "source": "ARABIAN BUSINESS",
+      "date": "2026-11-17",
+      "url": "https://www.arabianbusiness.com/real-estate/dubai-office-market-landlords-supply",
+      "image_query": "modern office building exterior",
+      "image_queries": [
+       "business bay office",
+       "towers office building",
+       "lobby corporate office"
+      ],
+      "photo_pick": 392,
+      "dm_keyword": "Lease"
+     },
+     {
+      "type": "news",
+      "category": "property",
+      "headline": "Off-Plan Still 65% Of Sales As Dubai Market Cools",
+      "red": [
+       "Still 65% Of Sales"
+      ],
+      "summary": "Off-plan apartments made up 65% of October's deals even as median off-plan prices fell 13.4% year on year.",
+      "angle": "Buyers are finding lower off-plan entry prices while resale values keep climbing slightly.",
+      "details": "Off-plan apartments still accounted for 65% of October's apartment, villa and commercial sales by volume, even as the market cooled. The median off-plan apartment sold for 1,107,999 Dirham in October, down 13.4% from a year earlier, while resale apartment prices rose 1.3% to 1,231,180 Dirham. Off-plan apartment sales fell 51.5% year on year to 5,775 transactions, and total off-plan value dropped to 8.71 Billion Dirham. Dubai South remained the busiest area for off-plan deals, with 666 sales.",
+      "source": "ARABIAN BUSINESS",
+      "date": "2026-11-17",
+      "url": "https://www.arabianbusiness.com/real-estate/dubai-property-off-plan-apartments-now-cheaper-than-ready-homes-as-buyers-find-lower-entry-prices",
+      "image_query": "construction site cranes",
+      "image_queries": [
+       "off-plan apartment building",
+       "studio apartment interior",
+       "residential towers under"
+      ],
+      "photo_pick": 0,
+      "dm_keyword": "Plans"
+     },
+     {
+      "type": "news",
+      "category": "property",
+      "headline": "Dubai Tenant Avoids Eviction In 1.2 Million Dirham Deal",
+      "red": [
+       "1.2 Million Dirham"
+      ],
+      "summary": "The landlord agreed to a two-year lease renewal with rent paid in 12 instalments of 100,000 Dirham each.",
+      "angle": "Mediation let the tenant keep operating while protecting the landlord's right to receive rent on schedule.",
+      "details": "Dubai's Rental Disputes Center helped a commercial tenant and landlord settle a dispute over unpaid rent before it reached enforcement. The landlord agreed to renew the lease for two years while keeping the total rental value at 1.2 Million Dirham, payable in 12 instalments of 100,000 Dirham every two months. The tenant also agreed to pay half of the case fees, totalling 27,640 Dirham. The settlement relies on Article 10 of Decree No. 26 of 2013, and enforcement resumes if a cheque bounces or a term is breached.",
+      "source": "GULF NEWS",
+      "date": "2026-11-17",
+      "url": "https://gulfnews.com/business/property/how-dubai-tenant-avoids-eviction-in-dh12m-rent-deal-1.500750320",
+      "image_query": "rental agreement document",
+      "image_queries": [
+       "apartment keys lease",
+       "signing desk commercial",
+       "storefront dubai"
+      ],
+      "photo_pick": 264,
+      "dm_keyword": "Rent"
+     }
+    ],
+    "photo": false,
+    "photo_reason": "Routine A looked at the photos and none fits the news"
+   },
+   "image_mode": "template"
+  },
+  {
+   "id": 372,
+   "format": "story",
+   "template": "story-cover",
+   "data": {
+    "title": "UAE Property Today",
+    "hooks": [
+     "Emaar's 15 Dirham Buyout Bid",
+     "Off-Plan Still 65% Of Sales",
+     "Dubai Office Vacancy Just 5.9%"
+    ],
+    "stat": null,
+    "statLabel": null,
+    "sub": null,
+    "label": "NEW POST",
+    "parent_id": 371
+   },
+   "image_mode": "template"
+  }
+ ]
+}

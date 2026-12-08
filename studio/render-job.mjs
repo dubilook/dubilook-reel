@@ -1,6 +1,11 @@
 // Render every item of a site payload and upload the files to the site.
 //   node studio/render-job.mjs payload.json            (GitHub Actions or the owner's PC)
-// payload = { brand, job, callback, items:[{id, format, template, data, image_mode}], delivery?, report?, day? }
+// payload = { brand, job, callback, items:[{id, format, template, data, image_mode}], day?, stills?, history? }
+//   stills: "06c"   posts and stories in the rang 06c look (without it: the cards of before)
+//   template "reel-motion" on a reel item: the motion reel (motion/render-reel.mjs); "reel-news": the reel of before
+//   history: the plans of the last 14 days, [{day, kind, theme, techniques, end, objects} | {day, layout, theme, ground}]
+// The renderers of before are the automatic fallback of both: the reason goes to this log and into the upload `meta.fallback`.
+//   RENDER_DRY_DIR=<folder>   (tests) no site: every file is written there with manifest.json instead of being uploaded
 // Each item → one or more files → POST callback (multipart: item, position, kind, file, meta)
 // then POST <callback-base>/render-complete {brand, items:[ids], failed:[{item,error}]}.
 import { chromium } from "playwright-core";
@@ -16,10 +21,14 @@ import { makeStills } from "./rang06c/stills.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const payload = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const DRY = process.env.RENDER_DRY_DIR ? path.resolve(process.env.RENDER_DRY_DIR) : null;
 const SECRET = process.env.IG_API_SECRET;
-if (!SECRET) { console.error("IG_API_SECRET missing"); process.exit(2); }
-const callback = payload.callback;
+if (!SECRET && !DRY) { console.error("IG_API_SECRET missing"); process.exit(2); }
+const callback = payload.callback || "";
 const completeUrl = callback.replace(/render-callback$/, "render-complete");
+const manifest = [];
+if (DRY) fs.mkdirSync(DRY, { recursive: true });
+const T0 = Date.now(), minutes = () => (Date.now() - T0) / 60000;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "ig-render-"));
 
 // ── static server for the canvas host page ──
@@ -42,6 +51,7 @@ const exe = process.env.CHROME_PATH || (process.platform === "win32" ? "C:/Progr
 // (2026-10-08). Now every item is reported as failed — the site marks them and alerts the owner at once.
 async function reportCrash(e) {
   console.error("✗ engine crashed before rendering:", e);
+  if (DRY) process.exit(1);
   try {
     await fetch(completeUrl, { method: "POST", headers: { "X-IG-Secret": SECRET, "Content-Type": "application/json" },
       body: JSON.stringify({ brand: payload.brand, items: [], failed: payload.items.map((i) => ({ item: i.id, error: "engine crashed: " + String(e?.message || e).slice(0, 250) })) }) });
@@ -76,30 +86,54 @@ async function photoData(url) {
 // rang 06c (8 Dec 2026): news, fact and education stills are drawn by the approved 06c layouts (studio/rang06c/) when
 // the item can fill one; the card of before («classic», the canvas renderers) stays as the fallback: an item without
 // its own photo, a kind 06c has no layout for (carousel-news, story-cover, reel cover, digest), or a 06c render whose
-// checks hit. Same files, same positions. payload.stills = "classic" (or STILLS_LOOK=classic) switches 06c off.
-const CLASSIC = payload.stills === "classic" || process.env.STILLS_LOOK === "classic";
-let S06 = null;
+// checks hit. Same files, same positions.
+// [harakat 13] 06c is drawn only when the site asks for it (payload.stills = "06c", the panel switch «New render
+// method»); a payload without it is drawn exactly as before. STILLS_LOOK=06c | classic (lab) overrules the payload.
+const LOOK = process.env.STILLS_LOOK || payload.stills || "classic";
+const CLASSIC = LOOK !== "06c";
+const HISTORY = Array.isArray(payload.history) ? payload.history.filter((h) => h && typeof h === "object") : [];
+const todayPlans = [];   // the motion reels of this run: the stills avoid their themes, the second reel knows the first
+let S06 = null, s06Tried = false, s06Error = null;
 const stillHits = [];
-if (!CLASSIC) {
-  try { S06 = await makeStills({ browser, day: payload.day, history: payload.history || [], items: payload.items, photoData }); }
-  catch (e) { console.error("✗ rang 06c could not start, every still is drawn classic:", e.message); }
+/** what goes into the upload `meta` of a file: { still: {...} } for a 06c still, { fallback: "why" } when 06c was asked and could not be drawn */
+const fileMeta = new Map();
+const fallbacks = [];
+function fellBack(file, why, itemId = null) {
+  if (file) fileMeta.set(file, { fallback: why });
+  fallbacks.push({ item: itemId, file: file ? path.basename(file) : null, why });
+}
+/** the 06c renderer starts at the first still, after the reels: their themes of today are then known */
+async function stills06() {
+  if (CLASSIC || s06Tried) return S06;
+  s06Tried = true;
+  try { S06 = await makeStills({ browser, day: payload.day, history: [...HISTORY, ...todayPlans], items: payload.items, photoData }); }
+  catch (e) { s06Error = String(e.message || e).slice(0, 160); console.error("✗ FALLBACK rang 06c could not start, every still is drawn as before:", e.message); }
+  return S06;
 }
 /** draw one 06c still into `file`; false = draw the classic card (the reason is printed) */
 async function still06(s6, file) {
-  if (!S06 || !s6) return false;
+  if (!s6 || CLASSIC) return false;
+  if (!(await stills06())) { fellBack(file, `rang 06c could not start (${s06Error}), the card of before was drawn`); return false; }
   try {
     const r = s6.type === "edu" ? await S06.edu(s6.d, { ...s6.opts, file }) : await S06.news(s6.d, s6.fmt, { ...s6.opts, file });
-    if (!r) return false;
+    if (!r) return false;   // no 06c layout for this item (no photo of its own, a kind without a layout): today's look, by design
     if (!r.checks.ok) {
       stillHits.push({ file: path.basename(file), ...r.checks });
-      console.error(`✗ rang 06c checks hit on ${path.basename(file)} (${r.checks.layout} ${r.checks.theme}): ${S06.failText(r.checks)} — classic card drawn instead`);
+      console.error(`✗ FALLBACK rang 06c checks hit on ${path.basename(file)} (${r.checks.layout} ${r.checks.theme}): ${S06.failText(r.checks)} — the card of before is drawn instead`);
+      fellBack(file, `rang 06c checks hit (${r.checks.layout} ${r.checks.theme}): ${S06.failText(r.checks)}`.slice(0, 220) + ", the card of before was drawn");
       return false;
     }
     for (const w of r.checks.warnings || []) console.warn(`! ${path.basename(file)}: ${w}`);
+    fileMeta.set(file, { still: { layout: r.pick.layout, theme: r.pick.theme, ground: r.pick.ground, day: payload.day || null } });
     return true;
-  } catch (e) { console.error(`✗ rang 06c failed on ${path.basename(file)}: ${e.message} — classic card drawn instead`); return false; }
+  } catch (e) {
+    console.error(`✗ FALLBACK rang 06c failed on ${path.basename(file)}: ${e.message} — the card of before is drawn instead`);
+    fellBack(file, `rang 06c failed (${String(e.message || e).slice(0, 160)}), the card of before was drawn`);
+    return false;
+  }
 }
 async function still(kind, card, file, s6 = null) {
+  if (!s6 && fileMeta.has(file) && !fileMeta.get(file).fallback) fileMeta.delete(file);   // drawn again as a classic card
   if (await still06(s6, file)) return;
   if (card.photo) {
     const data = await photoData(card.photo);
@@ -134,6 +168,13 @@ function appendLogoEnd(file, d) {
 }
 
 async function upload(itemId, position, kind, file, meta = {}) {
+  meta = { ...(fileMeta.get(file) || {}), ...meta };
+  if (DRY) {
+    const name = `item${itemId}-${String(position).padStart(2, "0")}${path.extname(file)}`;
+    fs.copyFileSync(file, path.join(DRY, name));
+    manifest.push({ item: itemId, position, kind, file: name, bytes: fs.statSync(file).size, meta });
+    return;
+  }
   const fd = new FormData();
   fd.append("item", String(itemId)); fd.append("position", String(position)); fd.append("kind", kind); fd.append("meta", JSON.stringify(meta));
   fd.append("file", new Blob([fs.readFileSync(file)], { type: kind === "video" ? "video/mp4" : kind === "pdf" ? "application/pdf" : "image/jpeg" }), path.basename(file));
@@ -221,8 +262,53 @@ async function cleanCopy(it, kind, card, file, position, s6 = null) {
   return true;
 }
 
+// [harakat 13] The motion reel (motion/render-reel.mjs) for an item the site asks as "reel-motion". It may take
+// MOTION_LIMIT_MIN minutes; a reel that fails, passes the limit, has no plan or is refused by the safe audit returns
+// { why } and the caller makes today's reel for the item. A motion reel is only started while the run has room for it:
+// RUN_BUDGET_MIN is the minute of the run after which a full motion reel plus the rest of the day could pass the
+// workflow's own limit, so from there every reel is today's reel (about 2 minutes) and the day is never lost.
+const MOTION_LIMIT_MIN = Number(process.env.MOTION_LIMIT_MIN || 8);
+const RUN_BUDGET_MIN = Number(process.env.RUN_BUDGET_MIN || 22);
+const MOTION_DIR = path.join(ROOT, "motion");
+const motionMade = new Set();
+function motionReel(it, d, out) {
+  if (!fs.existsSync(path.join(MOTION_DIR, "node_modules", "remotion"))) return { why: "the motion renderer is not installed on this machine" };
+  if (minutes() + MOTION_LIMIT_MIN > RUN_BUDGET_MIN) return { why: `no room left in this run for a motion reel (minute ${minutes().toFixed(1)} of the run, a reel may take ${MOTION_LIMIT_MIN})` };
+  const stem = out.replace(/\.mp4$/, "");
+  const itemFile = `${stem}.item.json`, histFile = `${stem}.history.json`;
+  fs.writeFileSync(itemFile, JSON.stringify({ ...d, id: it.id, lang: d.lang || "en", trial: !!d.trial, day: payload.day || undefined }));
+  fs.writeFileSync(histFile, JSON.stringify([...HISTORY.filter((h) => Array.isArray(h.techniques)), ...todayPlans]));
+  const args = [path.join(MOTION_DIR, "render-reel.mjs"), itemFile, out, "--history", histFile];
+  if (payload.day) args.push("--day", payload.day);
+  const t0 = Date.now();
+  // On the runner `timeout` ends the renderer AND the browsers it started (it signals the whole process group); a
+  // browser left behind would eat the processor while today's reel is made. The second limit is only a safety net.
+  const sec = Math.round(MOTION_LIMIT_MIN * 60);
+  const r = process.platform === "win32"
+    ? spawnSync(process.execPath, args, { cwd: MOTION_DIR, stdio: "inherit", timeout: sec * 1000, killSignal: "SIGKILL" })
+    : spawnSync("timeout", ["--signal=KILL", String(sec), process.execPath, ...args], { cwd: MOTION_DIR, stdio: "inherit", timeout: (sec + 30) * 1000, killSignal: "SIGKILL" });
+  const took = ((Date.now() - t0) / 1000).toFixed(0);
+  if ((r.error && r.error.code === "ETIMEDOUT") || r.status === 137 || r.status === 124 || r.signal === "SIGKILL") return { why: `passed its limit of ${MOTION_LIMIT_MIN} min` };
+  if (r.error) return { why: `could not start (${String(r.error.message).slice(0, 120)})` };
+  if (r.status === 2) return { why: "no plan for this item" };
+  if (r.status === 3) return { why: "refused by the safe area check" };
+  if (r.status !== 0) return { why: `failed (exit ${r.status}${r.signal ? ", " + r.signal : ""}) after ${took} s` };
+  if (!fs.existsSync(out) || fs.statSync(out).size < 200000 || !fs.existsSync(`${stem}.plan.json`)) return { why: "ended without a whole video" };
+  const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], { encoding: "utf8" });
+  const seconds = parseFloat(probe.stdout);
+  if (!(seconds >= 8 && seconds <= 90)) return { why: `made a video of ${probe.stdout.trim() || "unknown"} s, outside 8 to 90 s` };
+  const plan = JSON.parse(fs.readFileSync(`${stem}.plan.json`, "utf8"));
+  const audio = fs.existsSync(`${stem}.audio.json`) ? JSON.parse(fs.readFileSync(`${stem}.audio.json`, "utf8")) : {};
+  console.log(`  motion reel of item ${it.id}: ${seconds.toFixed(1)} s of video in ${took} s of work, theme ${plan.motion.theme}, ${plan.motion.techniques.join(" ")}, ending ${plan.motion.end}`);
+  return { motion: plan.motion, audio: audio.audio || null, seconds };
+}
+
 const done = [], failed = [];
-for (const it of payload.items) {
+// With the new method the reels come first: after them the time left is known, and the stills of the day avoid the
+// themes the reels took. A payload of before (no motion reel asked, no 06c) keeps its order, item by item as always.
+const NEW_METHOD = !CLASSIC || payload.items.some((i) => i.template === "reel-motion");
+const order = NEW_METHOD ? [...payload.items.filter((i) => i.format === "reel"), ...payload.items.filter((i) => i.format !== "reel")] : payload.items;
+for (const it of order) {
   try {
     const d = it.data || {};
     const f = (n) => path.join(work, `item${it.id}-${n}`);
@@ -238,7 +324,7 @@ for (const it of payload.items) {
         // rang 06c: the whole carousel in one look. The 06c cover needs the item's own photo; without it, or when any
         // 06c slide fails its checks, every slide is the classic light card.
         const e6 = (o) => (six ? { type: "edu", d: { ...d, steps }, opts: { of, ...o } } : null);
-        let six = !!(S06 && d.photo);
+        let six = !!(!CLASSIC && d.photo && (await stills06()));
         if (six) {
           const probe = [[f("0.jpg"), { slide: "cover", slideNo: 0 }], ...steps.map((s, k) => [f(`${k + 1}.jpg`), { slide: "step", step: k, slideNo: k + 1 }])];
           for (const [file, o] of probe) if (!(await still06(e6(o), file))) { six = false; break; }
@@ -323,13 +409,30 @@ for (const it of payload.items) {
                        reel: { ...d, news_index: 0 } };
         const miniFile = f("delivery.json"); fs.writeFileSync(miniFile, JSON.stringify(mini));
         const out = f("0.mp4");
+        // [harakat 13] the motion reel when the site asks for it; today's reel is its fallback, and the only one otherwise
+        let mo = null, extra = {};
+        if (it.template === "reel-motion") {
+          mo = motionReel(it, d, out);
+          if (mo.why) {
+            console.error(`✗ FALLBACK motion reel of item ${it.id}: ${mo.why} — today's reel is made instead`);
+            fallbacks.push({ item: it.id, file: "0.mp4", why: `motion reel: ${mo.why}` });
+            extra = { fallback: `motion reel: ${mo.why}, the reel of before was made` };
+            for (const x of [out, f("0.audio.json"), f("0.plan.json")]) fs.rmSync(x, { force: true });
+            mo = null;
+          } else { motionMade.add(it.id); todayPlans.push({ day: payload.day || mo.motion.day, kind: d.trial ? "trial" : "reel", theme: mo.motion.theme, techniques: mo.motion.techniques, end: mo.motion.end, objects: mo.motion.objects || [] }); }
+        }
+        if (mo) {
+          // the motion reel carries no keyword badge: it is its own badge-free copy, Telegram and Facebook get this file
+          await upload(it.id, 0, "video", out, { audio: mo.audio, trial: !!d.trial, motion: { ...mo.motion, day: payload.day || mo.motion.day, kind: d.trial ? "trial" : "reel" } });
+        } else {
         const r = spawnSync("node", [path.join(ROOT, "studio/build-reel.mjs"), miniFile, "reel", out, "--workers", "2"], { stdio: "inherit" });
         if (r.status) throw new Error("build-reel failed");
         appendLogoEnd(out, d);
         const audio = fs.existsSync(f("0.audio.json")) ? JSON.parse(fs.readFileSync(f("0.audio.json"), "utf8")) : {};
-        await upload(it.id, 0, "video", out, { audio: audio.audio || null, trial: !!d.trial });
+        await upload(it.id, 0, "video", out, { audio: audio.audio || null, trial: !!d.trial, ...extra });
+        }
         // fix pack 2026-10-20 #8: the keyword badge is burned into S5 → a second, badge-free video for Telegram/Facebook
-        if (d.dm_keyword) {
+        if (!mo && d.dm_keyword) {
           const miniClean = f("delivery-clean.json"); fs.writeFileSync(miniClean, JSON.stringify({ ...mini, reel: { ...mini.reel, dm_keyword: null } }));
           const outClean = f("clean.mp4");
           const rc = spawnSync("node", [path.join(ROOT, "studio/build-reel.mjs"), miniClean, "reel", outClean, "--workers", "2"], { stdio: "inherit" });
@@ -344,7 +447,7 @@ for (const it of payload.items) {
       }
       default: throw new Error("unknown format " + it.format);
     }
-    done.push(it.id); console.log(`✓ item ${it.id} (${it.format})`);
+    done.push(it.id); console.log(`✓ item ${it.id} (${it.template === "reel-motion" ? (motionMade.has(it.id) ? "reel, motion" : "reel, the reel of before") : it.format}) · minute ${minutes().toFixed(1)}`);
   } catch (e) {
     failed.push({ item: it.id, error: String(e.message || e).slice(0, 300) }); console.error(`✗ item ${it.id}: ${e.message}`);
   }
@@ -356,7 +459,16 @@ if (S06) {
   if (process.env.STILLS_LOG) fs.writeFileSync(process.env.STILLS_LOG, JSON.stringify({ day: S06.rotation.day, picks: S06.rotation.picks, log: S06.log, hits: stillHits }, null, 1));
   await S06.close();
 }
+const asked = payload.items.filter((i) => i.template === "reel-motion").length;
+if (asked || !CLASSIC) console.log(`new render method: ${todayPlans.length} of ${asked} reel(s) as motion · stills ${CLASSIC ? "as before" : "rang 06c"} · fallbacks ${fallbacks.length} · the run took ${minutes().toFixed(1)} min`);
+for (const x of fallbacks) console.log(`  FALLBACK item ${x.item ?? "?"} ${x.file ?? ""}: ${x.why}`);
 await browser.close(); server.close();
+if (DRY) {
+  fs.writeFileSync(path.join(DRY, "manifest.json"), JSON.stringify({ day: payload.day || null, minutes: Math.round(minutes() * 10) / 10, done, failed, fallbacks, plans: todayPlans, files: manifest }, null, 1));
+  console.log(`dry run → ${DRY} · files ${manifest.length} · done ${done.length} · failed ${failed.length}`);
+  fs.rmSync(work, { recursive: true, force: true });
+  process.exit(failed.length ? 1 : 0);
+}
 const r = await fetch(completeUrl, { method: "POST", headers: { "X-IG-Secret": SECRET, "Content-Type": "application/json" }, body: JSON.stringify({ brand: payload.brand, items: done, failed }) });
 console.log(`render-complete → HTTP ${r.status} · done ${done.length} · failed ${failed.length}`);
 fs.rmSync(work, { recursive: true, force: true });
